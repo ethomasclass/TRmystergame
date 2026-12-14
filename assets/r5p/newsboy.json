@@ -1,0 +1,29 @@
+{
+ "frame": 208,
+ "anchor": [
+  104,
+  194
+ ],
+ "anims": {
+  "idle": {
+   "row": 0,
+   "frames": 8
+  },
+  "walk": {
+   "row": 0,
+   "frames": 8
+  },
+  "talk": {
+   "row": 0,
+   "frames": 8
+  }
+ },
+ "directions": [
+  0,
+  1
+ ],
+ "fps": {
+  "idle": 3
+ },
+ "townsfolk": true
+}

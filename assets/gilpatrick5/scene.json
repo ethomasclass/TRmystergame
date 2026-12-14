@@ -1,0 +1,63 @@
+{
+ "location": "gilpatrick5",
+ "camera": "close",
+ "width": 1920,
+ "height": 1080,
+ "depth_near_m": 68.0,
+ "depth_far_m": 100.0,
+ "pixels_per_metre": 87.27272727272727,
+ "rot_x": 60,
+ "rot_z": 45,
+ "points": {
+  "detective_start": {
+   "x": 904.5,
+   "y": 658.7,
+   "depth_m": 81.684,
+   "world": [
+    -9.0,
+    -2.4,
+    0.18
+   ]
+  },
+  "clue_case": {
+   "x": 1157.5,
+   "y": 802.2,
+   "depth_m": 78.795,
+   "world": [
+    -4.6,
+    -2.7,
+    0.2
+   ]
+  },
+  "clue_newsstand": {
+   "x": 1419.7,
+   "y": 788.2,
+   "depth_m": 77.274,
+   "world": [
+    -1.6,
+    -1.45,
+    1.1
+   ]
+  },
+  "npc_bystander": {
+   "x": 663.8,
+   "y": 507.5,
+   "depth_m": 84.684,
+   "world": [
+    -13.4,
+    -1.9,
+    0.18
+   ]
+  },
+  "door": {
+   "x": 1052.6,
+   "y": 484.9,
+   "depth_m": 82.493,
+   "world": [
+    -9.0,
+    0.0,
+    1.5
+   ]
+  }
+ }
+}
