@@ -488,11 +488,11 @@
   // ------------------------------------------------------------------ the opening: graphic-novel panels
   const story = { next: null, skip: null };
   const PANELS = [
-    { img: 'panel_1_crowd', cap: '<b>Milwaukee</b>October 14, 1912. 8:10 PM.', pos: 'tl', ms: 6000, fx: 'lamp' },
-    { img: 'panel_2_tr_waves', cap: 'Theodore Roosevelt, running for a third term as a Progressive, the "Bull Moose," leaves the Gilpatrick Hotel for a speech.', pos: 'bl', ms: 7500, fx: 'bulb' },
-    { img: 'panel_3_man_in_crowd', cap: 'In the crowd, a man has followed him across eight states.', pos: 'tl', ms: 6000, fx: 'pulse' },
-    { img: 'panel_4_crowd_seizes', cap: 'A shot. The crowd seizes the man: John Schrank.', pos: 'tl', ms: 6500, fx: 'lamp' },
-    { img: 'panel_5_speech', cap: 'Roosevelt refuses the hospital. He speaks for more than an hour with the bullet still in him.', pos: 'bl', ms: 6500, fx: 'warm' },
+    { img: 'panel_1_crowd', cap: '<b>Milwaukee</b>October 14, 1912. 8:10 PM.', pos: 'tl', ms: 4500, fx: 'lamp' },
+    { img: 'panel_2_tr_waves', cap: 'Theodore Roosevelt, running for a third term as a Progressive, the "Bull Moose," leaves the Gilpatrick Hotel for a speech.', pos: 'bl', ms: 5500, fx: 'bulb' },
+    { img: 'panel_3_man_in_crowd', cap: 'In the crowd, a man has followed him across eight states.', pos: 'tl', ms: 4500, fx: 'pulse' },
+    { img: 'panel_4_crowd_seizes', cap: 'A shot. The crowd seizes the man: John Schrank.', pos: 'tl', ms: 5000, fx: 'lamp' },
+    { img: 'panel_5_speech', cap: 'Roosevelt refuses the hospital. He speaks for more than an hour with the bullet still in him.', pos: 'bl', ms: 5000, fx: 'warm' },
   ];
   // stand-ins until the paintings land: a few silhouettes so the beat still reads
   function standIn(k) {
@@ -599,6 +599,7 @@
     await say('walt', 'neutral', `Detectives. Badge ${n}? Good. I\'m Walt Kessler, night editor of the Morning Star. You heard what happened out on Third Street.`);
     await say('walt', 'neutral', 'The Star has hired you two for the night as private detectives. Find out who, if anyone, put Schrank up to it, before the six o\'clock edition.');
     await say('walt', 'point', 'Half this town says a rich man sent that gun: the bankers, the railroad men, the meat trust, even the President. I don\'t want a theory. I want facts.');
+    if (!O.skipOpening) { dlg.classList.remove('on'); removeEventListener('keydown', keys, true); await four(); addEventListener('keydown', keys, true); dlg.classList.add('on'); }
     await say('walt', 'point', 'Three rules. One: the morning edition goes to press at six. Whatever you report to me by then goes on the front page.');
     await say('walt', 'neutral', 'Two: you name nobody without evidence. Find it, put it in your bag, and show it to the man who is lying to you.');
     await say('walt', 'worried', 'Three: the Evening Wire prints rumors. If they beat us with a lie, the whole city believes it by breakfast. Don\'t let them.');
@@ -615,6 +616,63 @@
     const s = $('opSting'); s.innerHTML = ezh('<div><h1>The Bull Moose Case</h1><p>Who, if anyone, sent the gun?</p></div>'); s.classList.add('on'); sting(); music(-1);
     await wait(3200);
     leave(true);
+  }
+
+  // ------------------------------------------------------------------ "The Four": the men the town is talking about, one card each, with the seal
+  // that marks the evidence about him. Who he is and why Roosevelt was trouble for him: never a word about guilt.
+  // Plays after Walt's third line (not when the teacher skips the opening); the notepad's "The Four" button replays it.
+  const FOUR = [
+    ['morgan', 'J. P. Morgan', 'The most powerful banker in America.', 'Roosevelt\'s government broke up his railroad trust in 1904.'],
+    ['baer', 'George F. Baer', 'President of the Reading Railroad and its coal mines.', 'In the 1902 coal strike, Roosevelt made him give the miners a raise.'],
+    ['armour', 'J. Ogden Armour', 'Head of Armour & Company, the Chicago meatpacker.', 'Roosevelt sent federal inspectors into his plants in 1906.'],
+    ['taft', 'William Howard Taft', 'The President, and once Roosevelt\'s friend.', 'Roosevelt is running against him and could cost him the election.'],
+  ];
+  const FOUR_MS = 7000;
+  let fourOn = null;
+  function four() {
+    if (fourOn) return fourOn;
+    const seal = w => window.Casebook && Casebook.seal ? Casebook.seal(w, 'fSeal') : '';
+    if (!document.getElementById('opFourCss')) document.head.appendChild(Object.assign(document.createElement('style'), { id: 'opFourCss', textContent: `
+#opFour{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;z-index:75;background:radial-gradient(ellipse at 50% 45%,#1c1712,#050608 75%);font-family:'IM Fell English',Georgia,serif;color:#efe4c8;overflow:hidden;user-select:none;cursor:pointer}
+#opFour .hd{position:absolute;left:0;right:0;top:34px;text-align:center;font:400 34px/1 'IM Fell English SC',Georgia,serif;letter-spacing:.12em;color:#c9a05a}
+#opFour .fc{position:absolute;left:50%;top:92px;width:1180px;margin-left:-590px;background:#f1e8d0;color:#2a1f14;border:3px solid #8a6a3a;box-shadow:0 14px 40px #000;padding:18px 18px 22px;transform:rotate(-1deg);opacity:0;transition:opacity .45s}
+#opFour .fc.on{opacity:1}#opFour .fc:nth-of-type(odd){transform:rotate(1deg)}
+#opFour .fc .art{width:100%;height:600px;background:#0b0d0e center 20%/cover no-repeat;border:2px solid #2a1f14}
+#opFour .fc .row{display:flex;align-items:center;gap:26px;margin-top:16px}
+#opFour .fSeal{flex:none;width:118px;height:118px;transform:rotate(-8deg)}
+#opFour h2{margin:0;font:400 54px/1.05 'IM Fell English SC',Georgia,serif}
+#opFour .who{font-size:30px;line-height:1.25;margin-top:4px}#opFour .why{font-size:30px;line-height:1.25;margin-top:6px;color:#7a2e1c}
+#opFour .n{position:absolute;right:22px;top:18px;font:24px 'IM Fell English SC',Georgia,serif;color:#f1e8d0;background:rgba(20,15,10,.7);padding:2px 12px;border-radius:4px}
+#opFour .end{position:absolute;left:0;right:0;top:300px;text-align:center;opacity:0;transition:opacity .45s}#opFour .end.on{opacity:1}
+#opFour .end .seals{display:flex;justify-content:center;gap:70px}#opFour .end .seals div{width:230px;font:30px 'IM Fell English SC',Georgia,serif;color:#e9dcc0}
+#opFour .end .seals .fSeal{display:block;margin:0 auto 14px;width:150px;height:150px}
+#opFour .end p{font-size:46px;margin:70px auto 0;max-width:1300px;color:#f2c46a}
+#opFour .ft{position:absolute;left:0;right:0;bottom:36px;text-align:center;font:italic 24px 'IM Fell English',serif;color:#8f7f60}
+#opFour .sk{position:absolute;right:40px;bottom:30px;font:26px 'IM Fell English',serif;background:rgba(10,8,6,.6);color:#e0cfa6;border:1px solid #8a6a3a;padding:8px 22px;border-radius:4px;cursor:pointer}
+#opFour .sk:focus-visible{outline:3px solid #e8a24a;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#opFour .fc,#opFour .end{transition:none}}` }));
+    const o = document.createElement('div'); o.id = 'opFour'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', ez('The Four'));
+    o.innerHTML = `<div class="hd">${ez('The four men the town is talking about')}</div>`
+      + FOUR.map(([w, name, who, why], k) => `<div class="fc" data-k="${k}" aria-live="polite"><div class="art" style="background-image:url(assets/bosses/${w}.jpg)"></div><span class="n">${k + 1} / 4</span>`
+        + `<div class="row">${seal(w)}<div><h2>${ez(name)}</h2><div class="who">${ez(who)}</div><div class="why">${ez(why)}</div></div></div></div>`).join('')
+      + `<div class="end" aria-live="polite"><div class="seals">${FOUR.map(([w, name]) => `<div>${seal(w)}${ez(name)}</div>`).join('')}</div><p>${ez('Match the seals on your evidence to the man it is about.')}</p></div>`
+      + `<div class="ft">${ez('Click or press Space: next')}</div><button class="sk" type="button">${ez('Skip \u25B8')}</button>`;
+    $('stage').appendChild(o);
+    const fitF = () => { o.style.transform = `scale(${$('stage').clientWidth / 1920})`; }; fitF(); addEventListener('resize', fitF);
+    const cards = [...o.querySelectorAll('.fc'), o.querySelector('.end')];
+    let i = -1, tm = null, done;
+    fourOn = new Promise(r => done = r);
+    const close = () => { clearTimeout(tm); removeEventListener('keydown', key, true); removeEventListener('resize', fitF); o.remove(); fourOn = null; done(); };
+    const show = k => { clearTimeout(tm); if (k >= cards.length) return close(); i = k; cards.forEach((c, j) => c.classList.toggle('on', j === k)); click();
+      tm = setTimeout(() => show(i + 1), k === cards.length - 1 ? 5000 : FOUR_MS); };
+    const key = e => { e.stopImmediatePropagation();
+      if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (e.target.classList && e.target.classList.contains('sk')) return close(); show(i + 1); }
+      else if (e.key === 'Escape') { e.preventDefault(); close(); } };
+    addEventListener('keydown', key, true);
+    for (const t of ['pointerdown', 'wheel']) o.addEventListener(t, e => e.stopPropagation());
+    o.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('.sk')) return close(); show(i + 1); });
+    show(0); o.querySelector('.sk').focus({ preventScroll: true });
+    return fourOn;
   }
 
   // ------------------------------------------------------------------ into the game
@@ -641,7 +699,7 @@
   }
 
   window.Opening = {
-    boot, badgeSVG, ICONS, COLORS, reveal,
+    boot, badgeSVG, ICONS, COLORS, reveal, four, get fourOn() { return !!fourOn; },
     get badge() { return badge; }, get byline() { return badgeName(); },
     get opts() { return O; },
     get paceMul() { return ({ 35: 1.3, 45: 1, 55: 0.8 })[O.pace] || 1; },

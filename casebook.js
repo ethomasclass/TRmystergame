@@ -18,6 +18,26 @@
   };
   const pic = k => `<svg viewBox="0 0 120 120" aria-hidden="true">${ICON[k] || ICON.note}</svg>`;
 
+  // ---- wax seals: one colour (Okabe-Ito, colourblind-safe) and one bold emblem per man, so a clue shows who it is ABOUT without a name.
+  // Drawn on a 64 grid; the emblem is dark ink so it reads on every colour, down to 20 px. CASE.mark (case.js) says which clue wears which.
+  const SEAL = {
+    morgan:  { c: '#E69F00', name: 'Morgan', e: '<rect x="13" y="40" width="38" height="6" rx="2"/><rect x="21" y="16" width="22" height="26" rx="2"/><rect x="21" y="33" width="22" height="4" fill="#fbf1d8"/>' },
+    baer:    { c: '#0072B2', name: 'Baer', e: '<path d="M15 41 L20 24 L33 16 L47 22 L50 38 L41 49 L24 50 Z"/><path d="M33 16 L31 32 L50 38 M31 32 L20 24 M31 32 L24 50" stroke="#fbf1d8" stroke-width="2.2" fill="none" opacity=".75"/>' },
+    armour:  { c: '#D55E00', name: 'Armour', e: '<path d="M6 17 C9 28 17 30 24 27 L24 23 C18 25 12 23 6 17 Z M58 17 C55 28 47 30 40 27 L40 23 C46 25 52 23 58 17 Z"/><path d="M22 23 L42 23 L39 41 C37 49 27 49 25 41 Z"/><circle cx="27.5" cy="31" r="2.2" fill="#fbf1d8"/><circle cx="36.5" cy="31" r="2.2" fill="#fbf1d8"/>' },
+    taft:    { c: '#009E73', name: 'Taft', e: '<path d="M32 26 L5 15 L10 25 L6 27 L14 33 L24 33 L27 44 L22 52 L32 49 L42 52 L37 44 L40 33 L50 33 L58 27 L54 25 L59 15 Z"/><circle cx="32" cy="20" r="6"/><path d="M36 19 L42 21 L36 23 Z"/>' },
+    schrank: { c: '#999999', name: 'Schrank', e: '<path d="M32 8 L45 30 L39 46 L25 46 L19 30 Z"/><rect x="24" y="46" width="16" height="8" rx="1"/><path d="M32 22 L32 40" stroke="#fbf1d8" stroke-width="2.5"/><circle cx="32" cy="22" r="3.2" fill="#fbf1d8"/>' },
+    history: { c: '#999999', name: 'the history', e: '<path d="M8 19 C17 15 25 16 31 21 L31 49 C25 44 17 43 8 47 Z M56 19 C47 15 39 16 33 21 L33 49 C39 44 47 43 56 47 Z"/><path d="M13 26 C19 24 23 25 27 27 M13 32 C19 30 23 31 27 33 M37 27 C41 25 45 24 51 26 M37 33 C41 31 45 30 51 32" stroke="#fbf1d8" stroke-width="2" fill="none"/>' },
+  };
+  const RIM = (() => { let d = ''; for (let k = 0; k < 28; k++) { const a = k / 28 * Math.PI * 2, r = k % 2 ? 29.5 : 31.5; d += (k ? 'L' : 'M') + (32 + Math.cos(a) * r).toFixed(1) + ' ' + (32 + Math.sin(a) * r).toFixed(1); } return d + 'Z'; })();
+  const markOf = id => C.mark && C.mark[id];
+  // seal(who) or seal(null, clueId): the SVG with a screen-reader-only "About: Morgan" label, or '' for a clue with no seal
+  function seal(who, cls) {
+    const S2 = SEAL[who]; if (!S2) return '';
+    return `<span class="seal ${cls || ''}" data-who="${who}"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="${RIM}" fill="${S2.c}" stroke="#2a1608" stroke-width="2"/>`
+      + `<circle cx="32" cy="32" r="24" fill="none" stroke="#2a1608" stroke-opacity=".35" stroke-width="1.5"/><g fill="#1d1510">${S2.e}</g></svg><span class="sr">${ez('About: ' + S2.name)}</span></span>`;
+  }
+  const clueSeal = (id, cls) => seal(markOf(id), cls);
+
   // ---- examine card
   const plain = c => window.Easy ? Easy.doc(c.image || (/src="([^"]+)"/.exec(c.body) || [])[1]) : '';   // easy reading: what the writing in the picture says
   let current = null;
@@ -25,6 +45,7 @@
     const c = C.clues[id]; current = id;
     $('exKicker').textContent = ez(c.kicker); $('exTitle').textContent = ez(c.title); $('exBody').innerHTML = ezh(c.body) + plain(c);
     $('exPic').innerHTML = c.image ? `<img src="${c.image}" alt="">` : pic(c.icon);
+    { const old = $('exCard').querySelector(':scope > .seal'); if (old) old.remove(); const sl = clueSeal(id, 'exSeal'); if (sl) $('exCard').insertAdjacentHTML('beforeend', sl); }
     const pocketed = S.bag.includes(id), jotted = S.notes.some(n => n.id === id);
     const pk = $('exPocket'); pk.hidden = c.kind !== 'item'; pk.disabled = pocketed; pk.textContent = ez(pocketed ? 'In your bag' : 'Pocket it');
     const jt = $('exJot'); jt.disabled = jotted; jt.textContent = ez(jotted ? 'Noted' : 'Jot it down');
@@ -66,8 +87,8 @@
     for (let i = 0; i < n; i++) {
       const id = S.bag[i], b = document.createElement('button'); b.className = 'slot';
       if (id && C.clues[id]) {
-        b.innerHTML = ((C.clues[id].image || C.clues[id].thumb) ? `<img src="${C.clues[id].image || C.clues[id].thumb}" alt="">` : pic(C.clues[id].icon)) + `<span>${ez(C.clues[id].title).replace(/^An? /, '')}</span>`;
-        b.setAttribute('aria-label', ez(C.clues[id].title)); if (id === bagSel) b.classList.add('sel');
+        b.innerHTML = ((C.clues[id].image || C.clues[id].thumb) ? `<img src="${C.clues[id].image || C.clues[id].thumb}" alt="">` : pic(C.clues[id].icon)) + `<span>${ez(C.clues[id].title).replace(/^An? /, '')}</span>` + clueSeal(id, 'tileSeal');
+        b.setAttribute('aria-label', ez(C.clues[id].title) + (SEAL[markOf(id)] ? '. ' + ez('About: ' + SEAL[markOf(id)].name) : '')); if (id === bagSel) b.classList.add('sel');
         b.onclick = () => { const st = g.scrollTop; bagSel = id; renderBag(); g.scrollTop = st; showBagItem(id); g.querySelector('.slot.sel').focus(); };
       } else { b.disabled = true; b.setAttribute('aria-label', ez('Empty slot')); }
       g.appendChild(b);
@@ -110,6 +131,9 @@
       const b = document.createElement('button'); b.role = 'tab'; b.textContent = ez(label); b.setAttribute('aria-selected', k === tab);
       b.onclick = () => { tab = k; renderPad(); $('padTabs').querySelector('[aria-selected=true]').focus(); }; tabs.appendChild(b);
     }
+    if (window.Opening && Opening.four) { const f = document.createElement('button'); f.id = 'padFour'; f.type = 'button';
+      f.innerHTML = '<span class="fourSeals" aria-hidden="true">' + ['morgan', 'baer', 'armour', 'taft'].map(w => seal(w)).join('') + '</span>' + ez('The Four');
+      f.title = ez('See the four men again'); f.onclick = () => Opening.four(); tabs.appendChild(f); }
     const P = $('padPage'); P.innerHTML = '';
     if (tab === 'mmo') {
       P.innerHTML = ezh('<p class="hint">Drag each note into a column (or click a note, then click a column). <b>Motive</b>: why. <b>Means</b>: how. <b>Opportunity</b>: when and where.</p>');
@@ -173,5 +197,5 @@
   }
   const isOpen = id => $(id).classList.contains('on');
   const anyOpen = () => ['examine', 'bag', 'pad'].some(isOpen);
-  window.Casebook = { init, jot, examine, pocket, jotClue, place, closeExamine, openBag, closeBag, openPad, heard, policy, stamp, anyOpen, has: id => S.bag.includes(id), get bag() { return S.bag.slice(); }, get notes() { return S.notes.slice(); }, get cols() { return JSON.parse(JSON.stringify(S.cols)); } };
+  window.Casebook = { seal, clueSeal, SEAL, init, jot, examine, pocket, jotClue, place, closeExamine, openBag, closeBag, openPad, heard, policy, stamp, anyOpen, has: id => S.bag.includes(id), get bag() { return S.bag.slice(); }, get notes() { return S.notes.slice(); }, get cols() { return JSON.parse(JSON.stringify(S.cols)); } };
 })();

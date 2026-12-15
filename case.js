@@ -210,5 +210,15 @@ window.CASE = {
     taft: { program: '... Yes, all right, we are not friends. Not anymore. But I busted more trusts in four years than he did in seven. I didn\'t need a gun to beat him. I needed votes.' },
     armour: { company_letter: 'Where did you find that? ... Very well. The houses fought that law, and the Colonel\'s men called us a trust. I will not pretend I love him. But a man who wants Roosevelt beaten votes against him. He does not hand a madman a pistol.' },
   },
+  // which seal each clue wears (casebook.js draws it): the man the clue is ABOUT, never a verdict. 'history' = background, not tied to the night.
+  // A clue left out (rival_notebook: it lists all five) gets no seal. Change a seal here, and only here.
+  mark: {
+    case: 'schrank', news: 'schrank', bill: 'schrank', note: 'schrank', register: 'schrank', blotter: 'schrank', notes: 'schrank', prisoner: 'schrank', crank_wire: 'schrank',
+    clip_northern: 'morgan', telegram: 'morgan', certificate: 'morgan', wire_proof: 'morgan',
+    baer_letter: 'baer', coal_ledger: 'baer', coal_handbill: 'baer', porter_log: 'baer', baer_copy: 'baer',
+    stamp: 'armour', inspector_log: 'armour', child_ledger: 'armour', rail: 'armour', company_letter: 'armour',
+    program: 'taft', clip_steel: 'taft', clip_rat: 'taft', clip_pinchot: 'taft', trust_notes: 'taft',
+    jungle: 'history', rules: 'history',
+  },
   noLie: { otto: 'Can\'t say that means anything to me, Detective.', clerk: 'I could not tell you a thing about that, Detective.', sergeant: 'Means nothing to me. Put it in a report.', armour: 'I fail to see what that has to do with me, Detective.', morgan: 'That is nothing to me, Detective.', baer: 'I see nothing in that worth my time.', taft: 'I am afraid I cannot help you with that.' },
 };

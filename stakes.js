@@ -75,7 +75,8 @@
 #stBoard .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 #stBoard .card{position:relative;background:#f1e6cc;padding:10px 10px 12px;box-shadow:0 6px 14px rgba(0,0,0,.45);transform:rotate(var(--r));color:#2a1e14;font-size:14px;min-height:340px}
 #stBoard .card:before{content:"";position:absolute;left:50%;top:-8px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a6a,#a8231a);box-shadow:0 2px 3px rgba(0,0,0,.5)}
-#stBoard .pic{height:130px;background:#2a1f14 center 12%/cover no-repeat;border:2px solid #8a5f22;margin-bottom:6px;filter:sepia(.25)}
+#stBoard .pic .boardSeal{position:absolute;right:4px;top:4px;width:46px;height:46px;transform:rotate(-8deg)}
+#stBoard .pic{position:relative;height:130px;background:#2a1f14 center 12%/cover no-repeat;border:2px solid #8a5f22;margin-bottom:6px;filter:sepia(.25)}
 #stBoard h3{margin:0;font:400 18px/1.1 'IM Fell English SC',Georgia,serif}
 #stBoard .role{font-style:italic;color:#6b5236;font-size:13px;margin-bottom:6px}
 #stBoard ul{list-style:none;margin:0 0 8px;padding:0}#stBoard li{margin:3px 0;line-height:1.2}#stBoard li b{display:inline-block;width:16px;color:#7a1a10}#stBoard li.y b{color:#2f6a2a}
@@ -114,7 +115,7 @@
     o.innerHTML = ezh(`<div class="cork"><h2>The Case Board</h2><div class="sub">Pin what you know. Clear a man with a broken lie and an alibi; mark him a suspect with a motive and a broken lie. Every slot stamped is worth 50 points.</div>
       <div class="slots">${WHO.map((w, k) => { const st = S.board[w] || 'open', F = facts(w);
         const opts = w === 'schrank' ? ['motive', 'open'] : ['cleared', 'suspect', 'open'];
-        return `<div class="card" style="--r:${rot[k]}deg"><div class="pic" style="background-image:url(${PORTRAITS}${w}_neutral.png)"></div>
+        return `<div class="card" style="--r:${rot[k]}deg"><div class="pic" style="background-image:url(${PORTRAITS}${w}_neutral.png)">${window.Casebook && Casebook.seal ? Casebook.seal(w, 'boardSeal') : ''}</div>
           <h3>${NAME[w]}</h3><div class="role">${ROLE[w]}</div>
           <ul>${F.map(([t, y]) => `<li class="${y ? 'y' : ''}"><b>${y ? '✓' : '·'}</b>${t}</li>`).join('')}</ul>
           <div class="btns">${opts.map(s => `<button data-w="${w}" data-s="${s}" ${can(w, s) ? '' : 'disabled'} title="${can(w, s) ? '' : 'You need more evidence for this.'}">${LABEL[s]}</button>`).join('')}</div>

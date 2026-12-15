@@ -110,3 +110,12 @@
 .opSeg[data-seg=reading] button{font-size:22px;padding:6px 11px;white-space:nowrap}
 .easy #dlgChoices:has(> :nth-child(6)){grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*18)}   /* six answers under a long reply: two columns, so nothing drops off the plate */
 #opEx .ezDoc{font-size:22px;max-width:560px;margin:10px auto 0;padding:10px 16px;text-align:left}#opEx .ezDoc b{font-size:20px}
+
+/* wax seals (casebook.js): who a clue is about, by colour and emblem */
+.seal{display:inline-block;line-height:0;vertical-align:middle}.seal svg{width:100%;height:100%;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.55))}
+.sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.exSeal{position:absolute;right:calc(var(--u)*26);top:calc(var(--u)*20);width:calc(var(--u)*78);height:calc(var(--u)*78);transform:rotate(-8deg)}
+#exCard{padding-right:calc(var(--u)*110)}
+.slot{position:relative}.tileSeal{position:absolute;right:calc(var(--u)*4);top:calc(var(--u)*4);width:max(20px,calc(var(--u)*34));height:max(20px,calc(var(--u)*34))}
+#padFour{margin-left:auto;display:inline-flex;align-items:center;gap:calc(var(--u)*8);background:#2a1f14!important;color:var(--paper)!important;border-radius:calc(var(--u)*6)!important}
+#padFour .fourSeals{display:inline-flex;gap:calc(var(--u)*2)}#padFour .seal{width:max(20px,calc(var(--u)*28));height:max(20px,calc(var(--u)*28))}
