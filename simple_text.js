@@ -1816,6 +1816,7 @@
       "Schrank told police that the ghost of President McKinley came to him in a dream and told him to get even for his death. He is being held at the Central Police Station."],
     ["A spokesman for {0} could not be reached at this hour.", '='],
     ["· Detective Score {0}{1}<br>", '='],
+    ["· Detective Score {0}{1}", '='],
     ["(the Wire printed first: -150)", '='],
     ["(the Wire printed first)", '='],
     ["(down a tier: the Wire printed first)",

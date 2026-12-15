@@ -33,7 +33,6 @@ body{display:grid;place-items:center;font-family:"IM Fell English",Georgia,serif
 #timeLabel{position:absolute;left:0;right:0;bottom:calc(var(--u)*-6);text-align:center;font-size:calc(var(--u)*26);color:var(--paper);text-shadow:0 1px 4px #000}
 #hint{left:calc(var(--u)*640);right:calc(var(--u)*300);text-align:center;bottom:calc(var(--u)*26);font-size:calc(var(--u)*22);font-style:italic;color:#e9dcc0;
  background:rgba(10,8,6,.62);padding:calc(var(--u)*8) calc(var(--u)*22);border-radius:999px;transition:opacity 1s}
-#lookBtn{right:calc(var(--u)*14);bottom:calc(var(--u)*36);font:italic calc(var(--u)*20)/1 "IM Fell English",serif;color:#e9dcc0;background:rgba(20,14,10,.72);border:1px solid rgba(233,220,192,.4);border-radius:calc(var(--u)*6);padding:calc(var(--u)*8) calc(var(--u)*14);cursor:pointer;pointer-events:auto}
 #fps{right:calc(var(--u)*14);bottom:calc(var(--u)*10);font:calc(var(--u)*16)/1 ui-monospace,monospace;color:rgba(233,220,192,.55)}
 #bubble{position:absolute;max-width:calc(var(--u)*380);padding:calc(var(--u)*12) calc(var(--u)*16);background:var(--paper);color:var(--ink);
  font-size:calc(var(--u)*21);line-height:1.25;border-radius:calc(var(--u)*10);box-shadow:0 calc(var(--u)*4) calc(var(--u)*14) rgba(0,0,0,.55);
@@ -117,7 +116,6 @@ body:has(#dlg.on) #lowBtn{display:none}
  <button id="sndBtn" class="hudBtn" aria-label="Sound on or off" aria-pressed="false"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 40 H38 L56 24 V76 L38 60 H22 Z" fill="#e9dcc0"/><path id="sndWaves" d="M66 36 C74 44 74 56 66 64 M74 28 C86 40 86 60 74 72" stroke="#e9dcc0" stroke-width="5" fill="none" stroke-linecap="round"/><path id="sndX" d="M66 38 L86 62 M86 38 L66 62" stroke="#e8a24a" stroke-width="6" stroke-linecap="round"/></svg></button>
  <div id="hint" class="hud">Click to walk, double-click to run. Click a glint to examine, a person to talk. Tab: spot clues.</div>
  <div id="fps" class="hud"></div>
- <button id="lookBtn" class="hud" title="Switch between the painted look and the original render"></button>
  <div id="bubble"><b>Bystander</b><span id="bubbleText"></span></div>
  <div id="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
   <div class="kicker" id="cardKicker">Evidence</div><h2 id="cardTitle"></h2><div id="cardBody"></div>

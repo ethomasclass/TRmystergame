@@ -10,7 +10,7 @@
   const WHO = ['morgan', 'baer', 'armour', 'taft', 'schrank'];
   const NAME = { morgan: 'J. P. Morgan', baer: 'George F. Baer', armour: 'J. Ogden Armour', taft: 'William H. Taft', schrank: 'John Schrank' };
   const ROLE = { morgan: 'Banker', baer: 'Coal and railroads', armour: 'Meat packer', taft: 'The President', schrank: 'The gunman, in the cells' };
-  const PORTRAITS = /look=r6\b|look=r6day/.test(location.search) ? 'assets/dialog/' : 'assets/dialog/ink/';
+  const PORTRAITS = 'assets/dialog/ink/';
 
   // ---- new evidence: the rival paper's proof, and the traced wire
   C.clues.wire_proof = {
@@ -148,7 +148,7 @@
     <div style="background:#f1e8d0;color:#2a1f14;font:2.4vw/1.3 Consolas,'Courier New',monospace;padding:1.4vw 2.4vw;margin:1.6vw 0;border:3px solid #8a6a3a;box-shadow:0 8px 30px #000;transform:rotate(-1.5deg)">MILWAUKEE OCT 14 1912 8:41 PM<br><b style="font-size:3vw">THE JOB IS NOT FINISHED.</b><br><span style="font-size:1.4vw">(UNSIGNED)</span></div>
     <div class="cap" style="font-size:2vw">"If somebody sent Schrank, the Colonel is still in danger when his train leaves at six.<br>Clear them or name them before it goes."</div>`;
 
-  const busy = () => !!document.querySelector('#dlg.on, .iq.on, .iqcold.on, #boss.on, .stCard.on, #stBoard.on, #examine.on, .overlay.on');
+  const busy = () => !!document.querySelector('#dlg.on, .iq.on, .iqcold.on, #boss.on, .stCard.on, #stBoard.on, #examine.on, .overlay.on, #opRoot.on');   // not over the title menu either
   setInterval(() => { if (!S.crank && !busy() && window.Intrigue && (Intrigue.mins >= 420 || (Intrigue.caught && Intrigue.mins >= 240))) crank(); }, 1500);
   addEventListener('keydown', e => { if ((e.key === 'c' || e.key === 'C') && !e.ctrlKey && !e.metaKey && !document.querySelector('#dlg.on, .iq.on, .iqcold.on, .overlay.on') && document.activeElement.tagName !== 'INPUT') board(); });
   addEventListener('load', () => setTimeout(hud, 300));

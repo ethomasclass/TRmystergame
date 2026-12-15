@@ -285,14 +285,15 @@
 #opSkip.on{opacity:1}
 #opStory .adv{position:absolute;left:0;right:0;bottom:40px;text-align:center;font:italic 22px 'IM Fell English',serif;color:#8f7f60}
 #opHist{background:#0c0a08}
-#opHistP{left:160px;top:60px;width:1600px;height:960px;padding:46px 64px;overflow:auto}
+#opHistP{left:160px;top:60px;width:1600px;height:960px;padding:36px 64px;overflow:auto}
+#opHistP .tl{left:0;top:0}#opHistP .tr{right:0;top:0}#opHistP .bl{left:0;bottom:0}#opHistP .br{right:0;bottom:0}
 #opHistP h2{font-size:58px}#opHistP p,#opHistP li{font-size:30px;line-height:1.4}
 #opConfirm{left:560px;top:330px;width:800px;padding:40px 48px}
 #opDrop{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1s}
 @media (prefers-reduced-motion:reduce){#opRoot .scr,.opPanelImg,.opCap,#opQuote,#opEx,#opWire,#opSting{transition:none}#opFlash.go{animation-duration:.6s}.opShake{animation:none}}
 #stage.opDrop canvas{animation:opDropIn 1.4s cubic-bezier(.2,.8,.3,1)}
 @keyframes opDropIn{0%{transform:translateY(-60px) scale(1.05);filter:brightness(.2)}100%{transform:none;filter:none}}
-.opHide #obj,.opHide #clock,.opHide .hudBtn,.opHide #hint,.opHide #lowBtn,.opHide #lookBtn,.opHide #iqFile,.opHide #scHud{visibility:hidden}
+.opHide #obj,.opHide #clock,.opHide .hudBtn,.opHide #hint,.opHide #lowBtn,.opHide #iqFile,.opHide #scHud{visibility:hidden}
 `;
   document.head.appendChild(css);
 

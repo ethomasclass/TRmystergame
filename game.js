@@ -2,10 +2,9 @@
    Pre-rendered Blender background + depth map + walk mask; toon sprites from
    the same camera.  Plain canvas, no libraries, no build step. */
 {
-// look: 'npr' (painted, default) or 'plain' (the original render); ?look=plain
+// one look: the inked street with the hand-painted 2D cast (the 3D-model cast and the older test looks are retired)
 const ez = s => window.Easy ? Easy.t(s) : s, ezh = s => window.Easy ? Easy.h(s) : s;   // easy reading (simple.js)
-const LOOKS = ['r6ink', 'r6', 'r6day', 'r5p', 'r5', 'hybrid', 'npr3', 'npr', 'plain'], LOOK_NAME = { r6ink: 'Inked cast (new)', r6: 'Painted cast', r6day: 'Day (test)', r5p: 'Round 5 + painted detective', r5: 'Round 5 street', plain: 'Original', npr: 'Painted v2', npr3: 'Painted v3', hybrid: 'Hybrid' };
-const LOOK = LOOKS.includes(new URLSearchParams(location.search).get('look')) ? new URLSearchParams(location.search).get('look') : 'r6ink';
+const LOOK = 'r6ink';
 const LIVE = LOOK === 'r6' || LOOK === 'r6day' || LOOK === 'r6ink', DAY = LOOK === 'r6day', INK = LOOK === 'r6ink';
 const PORTRAITS = INK ? 'assets/dialog/ink/' : 'assets/dialog/';
 const R5 = LOOK === 'r5' || LOOK === 'r5p';
@@ -13,7 +12,7 @@ let QS = new URLSearchParams(location.search), PUZ_LINK = { register: ['lobby', 
   SCENE = LIVE ? (PUZ_LINK ? PUZ_LINK[0] : QS.get('scene')) : null, STATION = SCENE === 'station', PACKING = SCENE === 'packing', PFISTER = SCENE === 'pfister', DEPOT = SCENE === 'depot', NEWS = SCENE === 'news', LOBBY = SCENE === 'lobby' || STATION || PACKING || PFISTER || DEPOT || NEWS,   // LOBBY = any interior
   SPEAKER = STATION ? 'sergeant' : PACKING ? 'armour' : PFISTER ? 'morgan' : DEPOT ? 'baer' : NEWS ? 'editor' : LOBBY ? 'clerk' : 'otto';
 const LOC = STATION ? 'assets/police_station/' : PACKING ? 'assets/packing_house/' : PFISTER ? 'assets/pfister_hotel/' : DEPOT ? 'assets/union_depot/' : NEWS ? 'assets/newspaper_office/' : LOBBY ? 'assets/gilpatrick_lobby/' : LIVE ? (DAY ? 'assets/gilpatrick5_map_day/' : 'assets/gilpatrick5_map_night/') : R5 ? 'assets/gilpatrick5_map/' : 'assets/gilpatrick/';
-const SPR = INK ? 'assets/ink/' : LIVE ? 'assets/r5p/' : LOOK === 'plain' ? 'assets/' : LOOK === 'hybrid' ? 'assets/npr3/' : 'assets/' + LOOK + '/';  // r5 -> assets/r5/
+const SPR = 'assets/ink_2d_test/';   // the hand-painted 2D cast (the only cast)
 const BG = { r6ink: 'beauty.png', r6: 'beauty.png', r6day: 'beauty.png', r5p: 'beauty.png', r5: 'beauty.png', plain: 'beauty.png', npr: 'beauty_npr.png', npr3: 'beauty_npr3.png', hybrid: 'beauty_hybrid.png' }[LOOK];
 const LAMP_FX = LOOK === 'npr3' || LOOK === 'hybrid';
 // street lamps (electric arc lamps) in the close view (screen px): head = glass, foot = base on the pavement
@@ -67,9 +66,6 @@ addEventListener('keydown', e => { if (e.key === 'F3') { e.preventDefault(); DBG
       b.onpointerdown = ev => ev.stopPropagation();
       b.onclick = ev => { ev.stopPropagation(); const u = new URL(location.href); u.searchParams.delete('scene'); u.searchParams.delete('from'); u.searchParams.set('puzzle', k); location.href = u.href; };
       DBG.btns.appendChild(b); }
-    { const b = DBG.btns.firstChild.cloneNode(); b.textContent = 'All characters: 3D paint'; b.id = 'dbgCast2d';
-      b.onpointerdown = ev => ev.stopPropagation();
-      b.onclick = ev => { ev.stopPropagation(); if (DBG.swapCast) DBG.swapCast(b).catch(logErr); }; DBG.btns.appendChild(b); }
     document.body.appendChild(DBG.btns); }
   DBG.el.style.display = DBG.btns.style.display = DBG.on ? 'flex' : 'none'; DBG.el.style.display = DBG.on ? 'block' : 'none'; } });
 
@@ -80,9 +76,6 @@ function fit() {
   stage.style.setProperty('--u', s + 'px');
 }
 addEventListener('resize', fit); fit();
-{ const b = $('lookBtn'), next = LOOKS[(LOOKS.indexOf(LOOK) + 1) % LOOKS.length];
-  b.textContent = LOOK_NAME[LOOK] + ' \u25B8 ' + LOOK_NAME[next];
-  b.onclick = () => { const u = new URL(location.href); u.searchParams.set('look', next); location.href = u; }; }
 
 // ---------------------------------------------------------------- loading
 let loaded = 0; let TOTAL = 7;
@@ -201,22 +194,7 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
     const c = [g[0] / w, g[1] / w, g[2] / w], L = c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 + 1e-6;
     return [Math.min(1.1, Math.max(0.6, 0.86 * Math.pow(L / LIT.mid, 0.3))), ...c.map(q => 1 + Math.max(-0.3, Math.min(0.3, 0.4 * (q / L - 1))))]; }
   const sheetPx = inkSheet(pixels(dSheet), dSheet.width), sheetW = dSheet.width;
-  // F3 switch: the cast as painted 3D models (default) or as hand-painted 2D frames. Same sheet layout, pixels swapped in place.
-  // assets/ink_2d_test/index.json lists the characters whose 2D set is finished; everyone else stays 3D.
-  let cast2d = false, castPx = null;
-  DBG.swapCast = async btn => {
-    if (!castPx) {
-      const list = (await (await fetch('assets/ink_2d_test/index.json', { cache: 'no-store' })).json()).done, got = [];
-      for (const k of list) {
-        const px = k === 'detective' ? sheetPx : SHEETS[k] && SHEETS[k].px; if (!px) continue;   // not in this scene
-        const im = new Image(); im.src = 'assets/ink_2d_test/' + k + '.png'; await im.decode();
-        const q = inkSheet(pixels(im), im.width); if (q.length !== px.length) { console.warn('2D sheet size differs: ' + k); continue; }
-        got.push({ px, d3: px.slice(), d2: q });
-      }
-      castPx = got; castPx.total = list.length;
-    }
-    cast2d = !cast2d; for (const c of castPx) c.px.set(cast2d ? c.d2 : c.d3);
-    HEADS.clear(); SPRC.clear(); btn.textContent = 'All characters: ' + (cast2d ? '2D painted (' + castPx.total + ' ready)' : '3D paint'); };
+  const cast2d = true;   // the cast is the hand-painted 2D set (assets/ink_2d_test/); the 3D-model sheets are retired
   const npcPx = npcImg ? inkSheet(pixels(npcImg), npcImg.width) : null, npcW = npcImg ? npcImg.width : 0;
   const SHEETS = {};
   for (const k in extra) SHEETS[k] = { meta: extra[k].meta, px: inkSheet(pixels(extra[k].img), extra[k].img.width), w: extra[k].img.width };
