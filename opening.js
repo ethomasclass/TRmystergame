@@ -560,7 +560,7 @@
     }
     box.innerHTML = '';
     if (!skipped) {
-      $('opEx').innerHTML = ezh(`<div class="art"><img src="assets/intrigue/speech.png" alt="The folded speech with the bullet hole"><p>His speech: fifty pages, folded double in his coat pocket. The bullet went straight through.</p></div>
+      $('opEx').innerHTML = ezh(`<div class="art"><img src="assets/intrigue/speech.png" alt="The folded speech with the bullet hole"><p>His speech: fifty pages, folded double in his coat pocket. The bullet went straight through. (The words on it are a typed recreation of how he opened that night.)</p></div>
         <div class="art"><img src="assets/intrigue/spectacle_case.png" alt="The steel spectacle case"><p>His steel spectacle case, in the same pocket. The bullet went through it too.</p></div>`);
       if (window.Easy) $('opEx').querySelector('p').insertAdjacentHTML('afterend', Easy.doc('assets/intrigue/speech.png'));
       $('opExCap').textContent = ez('These are real. Together they slowed the bullet enough to save his life.');

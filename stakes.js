@@ -25,7 +25,7 @@
     note: 'The Evening Wire will run "MORGAN BEHIND SHOT" at six, with no evidence. File first, with evidence, and they spike it.', tags: ['morgan'],
   };
   C.clues.crank_wire = {
-    kind: 'note', title: 'The unsigned wire, traced', kicker: 'Evidence · Central Police Station', icon: 'note',
+    kind: 'note', title: 'The unsigned wire, traced', kicker: 'Evidence · Central Police Station', icon: 'note', image: 'assets/items/unsigned_wire.png',
     body: '<p>Police traced "THE JOB IS NOT FINISHED." to the Third Street office at 8:41, sent by a drunk, cheering man. Patrolmen found him asleep in Rollfink\'s saloon.</p>'
       + '<p>No gun, no friends in high places, no memory of the wire. A crank. The Colonel\'s train is safe.</p>'
       + '<p class="src">Game addition: the wire and the man who sent it are invented. Cranks did write to famous men after the shooting.</p>',

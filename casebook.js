@@ -64,7 +64,7 @@
     for (let i = 0; i < 8; i++) {
       const id = S.bag[i], b = document.createElement('button'); b.className = 'slot';
       if (id) {
-        b.innerHTML = pic(C.clues[id].icon) + `<span>${ez(C.clues[id].title).replace(/^An? /, '')}</span>`;
+        b.innerHTML = ((C.clues[id].image || C.clues[id].thumb) ? `<img src="${C.clues[id].image || C.clues[id].thumb}" alt="" style="width:100%;height:72px;object-fit:contain;display:block">` : pic(C.clues[id].icon)) + `<span>${ez(C.clues[id].title).replace(/^An? /, '')}</span>`;
         b.setAttribute('aria-label', ez(C.clues[id].title)); if (id === bagSel) b.classList.add('sel');
         b.onclick = () => { bagSel = id; renderBag(); showBagItem(id); };
       } else { b.disabled = true; b.setAttribute('aria-label', ez('Empty slot')); }

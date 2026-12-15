@@ -218,7 +218,7 @@
         <div class="cap" style="position:relative;top:-14vh">Milwaukee. Monday, October 14, 1912. Ten past eight at night.<br><span style="font-size:1.8vw;color:#cbb88f">Colonel Theodore Roosevelt steps out of the Hotel Gilpatrick to give a speech.</span></div></div>
       <div class="flash" id="cflash"></div>
       <div class="st" id="c2"><div class="cap">The crowd goes quiet. He staggers, and does not fall.<br><br><i style="font-size:3vw;color:#e9b86a">"It takes more than that to kill a Bull Moose."</i></div></div>
-      <div class="st" id="c3"><div class="arts"><div class="art">${artImg('assets/intrigue/speech.png', SPEECH_SVG, 'The folded speech with the bullet hole')}<p>His speech: fifty pages, folded double in his coat. The bullet went straight through.</p></div>
+      <div class="st" id="c3"><div class="arts"><div class="art">${artImg('assets/intrigue/speech.png', SPEECH_SVG, 'The folded speech with the bullet hole')}<p>His speech: fifty pages, folded double in his coat. The bullet went straight through. (The words on it are a typed recreation of how he opened that night.)</p></div>
         <div class="art">${artImg('assets/intrigue/spectacle_case.png', CASE_SVG, 'The steel spectacle case')}<p>His steel spectacle case, in the same pocket. The bullet went through it too.</p></div></div>
         <div class="cap" style="font-size:1.6vw;margin-top:2vw;color:#cbb88f">These are real. Together they slowed the bullet, and Roosevelt spoke for over an hour with it in his chest.</div></div>
       <div class="st" id="c4"><div class="cap"><span style="font-size:1.5vw;color:#cbb88f">WALT KESSLER, NIGHT EDITOR</span><br>"The morning edition goes to press at six.<br>Whatever name you give me goes on the front page."</div></div>

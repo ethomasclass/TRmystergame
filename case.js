@@ -11,27 +11,27 @@ window.CASE = {
   },
   clues: {
     case: {
-      kind: 'item', title: 'A steel spectacle case', kicker: 'Evidence · sidewalk by the motor car', icon: 'case',
+      kind: 'item', title: 'A steel spectacle case', kicker: 'Evidence · sidewalk by the motor car', icon: 'case', image: 'assets/intrigue/spectacle_case.png',
       body: '<p>Dented deep at one end, as if struck hard enough to fold the metal. The lenses inside are whole.</p><p>The Colonel carried a case like this in his breast pocket, beside the folded pages of tonight\'s speech.</p>',
       note: 'A steel spectacle case, dented deep at one end, lay on the sidewalk by the motor car.', tags: ['schrank'],
     },
     news: {
-      kind: 'fact', title: 'The evening paper', kicker: 'Evidence · corner newsstand', icon: 'paper',
+      kind: 'fact', title: 'The evening paper', kicker: 'Evidence · corner newsstand', icon: 'paper', image: 'assets/items/evening_paper.png',
       body: '<p>A stack of the evening edition, still bundled. The front page announces that Colonel Roosevelt will speak tonight at the Auditorium.</p><p>Anyone who bought a copy knew where he was staying and when he would leave.</p>',
       note: 'The evening papers printed where the Colonel would speak tonight. His movements were no secret.', tags: ['schrank'],
     },
     bill: {
-      kind: 'item', title: 'A trampled handbill', kicker: 'Evidence · the curb, outside the hotel', icon: 'bill',
+      kind: 'item', title: 'A trampled handbill', kicker: 'Evidence · the curb, outside the hotel', icon: 'bill', image: 'assets/items/trampled_handbill.png',
       body: '<p>A Progressive Party handbill, muddy with boot prints: <i>Hear Colonel Roosevelt, the Auditorium, Monday evening.</i></p><p>Hundreds were handed out on the street today. This one has a time pencilled on the back in a careful hand: <i>8 o\'clock. Gilpatrick.</i></p>',
       note: 'A Progressive handbill with "8 o\'clock. Gilpatrick." pencilled on the back. Someone knew when he would come out.', tags: ['schrank'],
     },
     note: {
-      kind: 'item', title: 'A torn page of notes', kicker: 'Evidence · by the hotel door', icon: 'note',
+      kind: 'item', title: 'A torn page of notes', kicker: 'Evidence · by the hotel door', icon: 'note', image: 'assets/items/torn_note.png',
       body: '<p>Half a sheet from a cheap pad, folded small, in cramped, tidy writing. Most is torn away. What remains reads: <i>...any man looking for a third term ought to be shot...</i></p><p>The police found pages like this in the shooter\'s pockets.</p><p class="src">The line is from Schrank\'s real notes, which were on him. Dropping a page here is part of the game.</p>',
       note: 'A torn page: "any man looking for a third term ought to be shot". Same words as the notes in Schrank\'s pockets.', tags: ['schrank'],
     },
     register: {
-      kind: 'item', title: 'The hotel register', kicker: 'Evidence · front desk, Hotel Gilpatrick', icon: 'note',
+      kind: 'item', title: 'The hotel register', kicker: 'Evidence · front desk, Hotel Gilpatrick', icon: 'note', thumb: 'assets/lobby/register_page.png',
       body: '<img src="assets/lobby/register_page.png" alt="The open hotel register" style="display:block;width:100%;max-width:420px;margin:0 auto 10px"><p>The register, open at tonight\'s page: travelling men, a couple from Racine, a supper party upstairs under the Colonel\'s name.</p><p>No lone traveller from New York signed it this week. The shooter took no room here: he waited in the street.</p><p class="src">Game addition: the register\'s entries are invented. The Colonel did dine at the Gilpatrick before the speech.</p>',
       note: 'Hotel register: the shooter never took a room at the Gilpatrick. He waited in the street.', tags: ['schrank'],
     },
@@ -51,9 +51,9 @@ window.CASE = {
       note: 'Banquet program: Taft at the head table, toasts from 8:05 PM.', tags: ['taft'],
     },
     baer_letter: {
-      kind: 'item', title: 'The "divine right" letter', kicker: 'Evidence · the desk in the private car', icon: 'paper', image: 'assets/depot/divine_right_letter.png',
-      body: '<p>His July 1902 letter from the coal strike, still on his desk ten years on: the laboring man\'s rights will be cared for <i>"not by the labor agitators, but by the Christian men to whom God in His infinite wisdom has given the control of the property interests of the country."</i></p><p>Papers mocked this "divine right" of the coal barons. It helped turn the country toward the miners and Roosevelt.</p><p class="src">The letter and its words are real (1902). This copy on his desk is the game\'s.</p>',
-      note: 'Baer keeps his 1902 "divine right" letter on his desk.', tags: ['baer'],
+      kind: 'item', title: 'The “divine right” letter', kicker: 'Evidence · the desk in the private car', icon: 'paper', image: 'assets/items/divine_right_letter.png',
+      body: '<p>His July 1902 letter from the coal strike, still on his desk ten years on: the laboring man\'s rights will be cared for <i>"not by the labor agitators, but by the Christian men to whom God in His infinite wisdom has given the control of the property interests of the country."</i></p><p>Papers mocked this “divine right” of the coal barons. It helped turn the country toward the miners and Roosevelt.</p><p class="src">The letter and its words are real (1902). This copy on his desk is the game\'s.</p>',
+      note: 'Baer keeps his 1902 “divine right” letter on his desk.', tags: ['baer'],
     },
     coal_ledger: {
       kind: 'fact', title: 'A coal company ledger', kicker: 'Evidence · the table in the private car', icon: 'paper', image: 'assets/depot/settlement_ledger.png',
@@ -91,14 +91,14 @@ window.CASE = {
       note: '1910: Taft fires TR\'s friend Pinchot over conservation.', tags: ['taft'],
     },
     trust_notes: {
-      kind: 'fact', title: 'A reporter\'s notes', kicker: 'Evidence · a reporter\'s desk', icon: 'paper',
+      kind: 'fact', title: 'A reporter\'s notes', kicker: 'Evidence · a reporter\'s desk', icon: 'paper', image: 'assets/items/reporters_notes.png',
       body: '<p>Pencil notes for a story: <b>Trust suits. Roosevelt, 7 yrs: about 44. Taft, 4 yrs: about 90.</b> Underlined twice: <i>so who is the trust-buster?</i></p><p class="src">The rough counts are the usual historians\' figures. The notes are the game\'s.</p>',
       note: 'Trust suits: Taft about 90 in 4 years, Roosevelt about 44 in 7.', tags: ['taft'],
     },
     baer_copy: {
       kind: 'fact', title: 'A copy of Baer\'s 1902 letter', kicker: 'Evidence · a reporter\'s desk, set out for the morning story', icon: 'paper',
       body: '<p>The paper\'s file copy of the letter George Baer wrote in 1902, during the coal strike: the rights of working men will be cared for <i>"by the Christian men to whom God in His infinite wisdom has given the control of the property interests of the country."</i></p><p class="src">The letter is real (1902). The file copy is the game\'s.</p>',
-      note: 'File copy: Baer\'s 1902 "divine right" letter.', tags: ['baer'],
+      note: 'File copy: Baer\'s 1902 “divine right” letter.', tags: ['baer'],
     },
     telegram: {
       kind: 'item', title: 'A Western Union telegram', kicker: 'Evidence · the telegraph desk, the newspaper office', icon: 'paper', image: 'assets/pfister/perkins_telegram.png',
@@ -131,7 +131,7 @@ window.CASE = {
       note: 'Pay ledger: boys on the payroll, at the lowest pay.', tags: ['armour'],
     },
     rail: {
-      kind: 'fact', title: 'The broken rail', kicker: 'Evidence · the catwalk', icon: 'paper',
+      kind: 'fact', title: 'The broken rail', kicker: 'Evidence · the catwalk', icon: 'paper', image: 'assets/items/broken_rail.png',
       body: '<p>A length of the catwalk rail is snapped and bent, with a rope tied across the gap. A worker fell here last month, the men say. Nobody has mended it.</p><p class="src">The game\'s, but injuries like this were common in packing houses, and the injured were rarely paid for them.</p>',
       note: 'Broken catwalk rail, roped off, not mended. A man fell there last month.', tags: ['armour'],
     },
