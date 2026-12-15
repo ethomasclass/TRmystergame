@@ -488,10 +488,10 @@
   // ------------------------------------------------------------------ the opening: graphic-novel panels
   const story = { next: null, skip: null };
   const PANELS = [
-    { img: 'panel_1_crowd', cap: '<b>Milwaukee</b>October 14, 1912. 8:10 PM.', pos: 'tl', ms: 4500, fx: 'lamp' },
+    { img: 'panel_1_crowd', cap: '<b>Milwaukee</b>October 14, 1912. 8:10 PM.', pos: 'tl', ms: 4000, fx: 'lamp' },
     { img: 'panel_2_tr_waves', cap: 'Theodore Roosevelt, running for a third term as a Progressive, the "Bull Moose," leaves the Gilpatrick Hotel for a speech.', pos: 'bl', ms: 5500, fx: 'bulb' },
-    { img: 'panel_3_man_in_crowd', cap: 'In the crowd, a man has followed him across eight states.', pos: 'tl', ms: 4500, fx: 'pulse' },
-    { img: 'panel_4_crowd_seizes', cap: 'A shot. The crowd seizes the man: John Schrank.', pos: 'tl', ms: 5000, fx: 'lamp' },
+    { img: 'panel_3_man_in_crowd', cap: 'In the crowd, a man has followed him across eight states.', pos: 'tl', ms: 4000, fx: 'pulse' },
+    { img: 'panel_4_crowd_seizes', cap: 'A shot. The crowd seizes the man: John Schrank.', pos: 'tl', ms: 4000, fx: 'lamp' },
     { img: 'panel_5_speech', cap: 'Roosevelt refuses the hospital. He speaks for more than an hour with the bullet still in him.', pos: 'bl', ms: 5000, fx: 'warm' },
   ];
   // stand-ins until the paintings land: a few silhouettes so the beat still reads
@@ -556,7 +556,7 @@
     if (!skipped) {
       prev && prev.d.classList.add('out');
       const q = $('opQuote'); q.innerHTML = ezh('"It takes more than that to kill a Bull Moose."<small>Theodore Roosevelt, Milwaukee, October 14, 1912</small>');
-      await wait(500); q.classList.add('on'); await beat(5000); q.classList.remove('on'); await wait(600);
+      await wait(300); q.classList.add('on'); await beat(4000); q.classList.remove('on'); await wait(350);
     }
     box.innerHTML = '';
     if (!skipped) {
@@ -564,7 +564,7 @@
         <div class="art"><img src="assets/intrigue/spectacle_case.png" alt="The steel spectacle case"><p>His steel spectacle case, in the same pocket. The bullet went through it too.</p></div>`);
       if (window.Easy) $('opEx').querySelector('p').insertAdjacentHTML('afterend', Easy.doc('assets/intrigue/speech.png'));
       $('opExCap').textContent = ez('These are real. Together they slowed the bullet enough to save his life.');
-      $('opEx').classList.add('on'); await beat(8000); $('opEx').classList.remove('on'); await wait(700);
+      $('opEx').classList.add('on'); await beat(8000); $('opEx').classList.remove('on'); await wait(350);
     }
     crowd(0); sk.classList.remove('on'); $('opAdv').textContent = '';
     handoff();
@@ -579,11 +579,13 @@
       $('dlgPortrait').src = `assets/dialog/ink/${W[2]}_${face}.png`; $('dlgPortrait').style.height = '';
       $('dlgName').textContent = ez(W[0]); $('dlgRole').textContent = ez(W[1]);
       const el = $('dlgText'), ch = $('dlgChoices'); ch.innerHTML = ''; el.textContent = ''; $('dlgMore').classList.remove('on');
+      // the briefing types on quickly (the line then waits for the click, so reading time is the players' own); 'slow' text keeps the old pace
+      const STEP = ({ slow: 2, fast: 12 })[O.text] || 8;
       let i = 0, done = false;
       const finish = () => { if (done) return; done = true; clearInterval(tm); el.textContent = text;
         const li = document.createElement('li'), b = document.createElement('button'); b.innerHTML = `<b>1</b><span>${ez(btn || 'Go on.')}</span>`;
         b.onclick = e => { e.stopPropagation(); click(); res(); }; li.appendChild(b); ch.appendChild(li); b.focus({ preventScroll: true }); };
-      const tm = setInterval(() => { i += 2; el.textContent = text.slice(0, i); if (i >= text.length) finish(); }, typeMs());
+      const tm = setInterval(() => { i += STEP; el.textContent = text.slice(0, i); if (i >= text.length) finish(); }, typeMs());
       $('dlg').onclickcapture = null;
       say.skip = () => { if (!done) finish(); };
     });
@@ -608,13 +610,13 @@
     root.classList.add('on'); scr('opStory'); $('opPanels').innerHTML = ''; $('opSkip').classList.remove('on');
     const w = $('opWire'); w.innerHTML = ezh('MILWAUKEE OCT 14 1912 8:41 PM<br><b>THE JOB IS NOT FINISHED.</b><br><span style="font-size:26px">(UNSIGNED)</span>');
     w.classList.add('on'); if (actx() && !muted()) { const t = A.ac.currentTime; for (let k = 0; k < 9; k++) tone('square', 26, t + k * 0.11, k % 3 === 2 ? 0.25 : 0.07, 0.03, A.sfx); }
-    await new Promise(r => { const t = setTimeout(r, 3600); $('opStory').onclick = () => { clearTimeout(t); r(); }; });
+    await new Promise(r => { const t = setTimeout(r, 2500); $('opStory').onclick = () => { clearTimeout(t); r(); }; });
     w.classList.remove('on'); root.classList.remove('on'); dlg.classList.add('on');
     await say('walt', 'worried', 'If somebody sent Schrank, the Colonel is still in danger when his train leaves at six. Clear them or name them before it goes. Get moving, detectives.', 'On our way.');
     dlg.classList.remove('on'); document.body.classList.remove('talking'); dlg.removeEventListener('click', stop, true); removeEventListener('keydown', keys, true);
     root.classList.add('on'); scr('opStory'); $('opStory').onclick = null;
     const s = $('opSting'); s.innerHTML = ezh('<div><h1>The Bull Moose Case</h1><p>Who, if anyone, sent the gun?</p></div>'); s.classList.add('on'); sting(); music(-1);
-    await wait(3200);
+    await wait(2000);
     leave(true);
   }
 
@@ -627,7 +629,7 @@
     ['armour', 'J. Ogden Armour', 'Head of Armour & Company, the Chicago meatpacker.', 'Roosevelt sent federal inspectors into his plants in 1906.'],
     ['taft', 'William Howard Taft', 'The President, and once Roosevelt\'s friend.', 'Roosevelt is running against him and could cost him the election.'],
   ];
-  const FOUR_MS = 7000;
+  const FOUR_MS = 5000;   // a card a student can read in 5 s; the closing card holds 3.5 s
   let fourOn = null;
   function four() {
     if (fourOn) return fourOn;
@@ -664,7 +666,7 @@
     fourOn = new Promise(r => done = r);
     const close = () => { clearTimeout(tm); removeEventListener('keydown', key, true); removeEventListener('resize', fitF); o.remove(); fourOn = null; done(); };
     const show = k => { clearTimeout(tm); if (k >= cards.length) return close(); i = k; cards.forEach((c, j) => c.classList.toggle('on', j === k)); click();
-      tm = setTimeout(() => show(i + 1), k === cards.length - 1 ? 5000 : FOUR_MS); };
+      tm = setTimeout(() => show(i + 1), k === cards.length - 1 ? 3500 : FOUR_MS); };
     const key = e => { e.stopImmediatePropagation();
       if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); if (e.target.classList && e.target.classList.contains('sk')) return close(); show(i + 1); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); } };
