@@ -109,14 +109,14 @@ def room(c, M):
     rnd = random.Random(4)
     x = X0
     while x < X1 - 2.0:
-        h = 0.25 + rnd.uniform(0.0, 0.7) if x < -1.5 or x > 1.5 else 0.1 + rnd.uniform(0, 0.3)
+        h = 0.12 + rnd.uniform(0.0, 0.33) if x < -1.5 or x > 1.5 else 0.05 + rnd.uniform(0, 0.18)   # kept low so the detective is never hidden behind it
         box(f"front_b{x:.1f}", (x, Y0 - 0.3, 0.35), (x + 0.42, Y0, 0.35 + h), c, M["brick"], bev=0.01)
         x += 0.42
     box("front_found", (X0 - 0.3, Y0 - 0.35, -0.6), (X1 + 0.3, Y0, 0.35), c, M["stone"], bev=0.02)
     S.light("front_fill", (0.0, Y0 - 2.5, 1.5), 400, (0.35, 0.6, 0.85), 4.0)
     box("west_found", (X0 - 0.35, Y0, -0.6), (X0, Y1, 0.35), c, M["stone"], bev=0.02)
     box("wall_w_low", (X0 - 0.3, Y0, 0.35), (X0, Y0 + 0.8, 2.2), c, M["brick"], bev=0)
-    box("east_low", (X1, 0.0, 0), (X1 + 0.3, Y1, 1.2), c, M["brick"], bev=0.01)
+    box("east_low", (X1, 0.0, 0), (X1 + 0.3, Y1, 0.7), c, M["brick"], bev=0.01)
     box("east_found", (X1, Y0, -0.6), (X1 + 0.35, Y1, 0.0), c, M["stone"], bev=0.02)
     L.card("plant_sign", "pk_plant_sign", c, (-2.6, Y1 - 0.08, 2.35), 2.2)
     # overhead timbers with knee braces
@@ -145,7 +145,7 @@ def catwalk(c, M):
     bent.location, bent.rotation_euler = (x0 + 1.4, CW_Y + 0.03, CW_Z + 1.0), (math.radians(55), math.radians(-60), 0)
     S.slope_rail("cw_end", (x1 - 0.05, CW_Y + 0.05, CW_Z), (x1 - 0.05, Y1 - 0.12, CW_Z), c, M, h=1.0, rail="rust", post="rust", r=0.02, newels=(False, False))
     # a real stair at the west end, along the wall: twelve plate treads a person can climb
-    n, run, sx0, sx1 = 12, 0.28, X0 + 0.12, X0 + 1.28
+    n, run, sx0, sx1 = 12, 0.28, X0 + 0.12, X0 + 1.5   # widened Dec 14
     for k in range(n - 1):
         y, z = CW_Y - (k + 1) * run, CW_Z - (k + 1) * CW_Z / n
         box(f"cw_step{k}", (sx0, y, z - 0.05), (sx1, y + run + 0.03, z), c, M["steel"], bev=0.004)

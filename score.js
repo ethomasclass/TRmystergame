@@ -19,32 +19,32 @@
   // ---- the seven curiosities: hidden, no marker, no Tab name. Each true to the record, with real and invented marked.
   const EGGS = {
     faith: { where: 'Hotel Gilpatrick lobby', title: 'The Colonel’s pocket book of speeches', icon: 'book',
-      body: '<p>A small red book in worn leather on the side table: printed speeches, the kind the Colonel’s staff handed out by the hundred.</p>'
-        + '<p>Tonight’s speech was 50 typed pages, folded in half in his breast pocket beside his steel spectacle case. Schrank’s bullet tore through the folded pages and dented the case. Together they slowed it enough to save his life, and he spoke for about an hour and a half before he let them take him to hospital.</p>',
-      real: 'Real: the folded 50-page speech, the bullet through it, the dented spectacle case, the long speech that followed.', fake: 'Invented: this book, left on this table.' },
+      body: '<p>A worn red book of printed speeches, the kind the Colonel’s staff handed out by the hundred.</p>'
+        + '<p>Tonight’s speech, 50 typed pages folded in half, was in his breast pocket beside his steel spectacle case. The bullet tore through the pages and through the case; together they slowed it enough to save his life. He spoke for about an hour and a half before going to hospital.</p>',
+      real: 'Real: the folded 50-page speech, the bullet through it and through the spectacle case, the long speech that followed.', fake: 'Invented: this book, left on this table.' },
     bear: { where: 'Third Street', title: 'A Teddy bear in Pfeiffer’s window', icon: 'bear',
-      body: '<p>A plush bear with button eyes in the window of Pfeiffer’s toy shop. The card says “Teddy’s Bear.”</p>'
-        + '<p>In November 1902, on a hunt in Mississippi, President Roosevelt refused to shoot a bear his guides had tied to a tree. Clifford Berryman drew it as a cartoon for the <i>Washington Post</i>. In Brooklyn, shopkeepers Morris and Rose Michtom sewed a toy bear and called it “Teddy’s bear,” and toy makers everywhere followed. By 1912 they were in every toy shop in the country.</p>',
+      body: '<p>A plush bear in Pfeiffer’s toy shop window. The card says “Teddy’s Bear.”</p>'
+        + '<p>In November 1902, hunting in Mississippi, President Roosevelt refused to shoot a bear his guides had tied to a tree. Clifford Berryman drew it as a cartoon for the <i>Washington Post</i>. In Brooklyn, Morris and Rose Michtom sewed a toy “Teddy’s bear,” and by 1912 every toy shop had them.</p>',
       real: 'Real: the 1902 hunt, Berryman’s cartoon, the Michtoms’ toy bear.', fake: 'Invented: Pfeiffer’s toy shop.' },
     pin: { where: 'Union Depot', title: 'A “Bull Moose” campaign button', icon: 'pin',
-      body: '<p>A tin button by the platform benches, a moose’s head on it, dropped by someone off the campaign train.</p>'
-        + '<p>When the Republicans picked Taft in June 1912, Roosevelt’s supporters walked out and formed the Progressive Party. He told reporters he felt “as strong as a bull moose,” and the name stuck. The Bull Moose Party wanted women’s votes, an eight-hour workday, limits on child labor and the direct election of senators.</p>',
+      body: '<p>A tin moose-head button by the platform benches, dropped off the campaign train.</p>'
+        + '<p>When the Republicans picked Taft in June 1912, Roosevelt’s supporters walked out and formed the Progressive Party. He said he felt “as strong as a bull moose,” and the name stuck. It wanted women’s votes, an eight-hour workday, limits on child labor and the direct election of senators.</p>',
       real: 'Real: the Progressive “Bull Moose” Party of 1912, its moose buttons, its platform.', fake: 'Invented: this button, by these benches.' },
     dream: { where: 'Central Police Station', title: 'Schrank’s letter “To the people of the United States”', icon: 'letter',
-      body: '<p>A folded page sewn into the lining of the prisoner’s coat, the pencil rubbed soft from carrying.</p>'
-        + '<p>In paraphrase: Schrank wrote that in September 1901 he dreamed President McKinley sat up in his coffin, pointed at a figure he knew as Theodore Roosevelt, and named him as his murderer. McKinley told him to avenge his death. Schrank added that no man should be allowed a third term.</p>',
+      body: '<p>A folded page sewn into the prisoner’s coat lining, the pencil rubbed soft.</p>'
+        + '<p>In paraphrase: Schrank wrote that in September 1901 he dreamed McKinley sat up in his coffin, pointed at a figure he knew as Theodore Roosevelt, named him as his murderer and told Schrank to avenge him. No man, he added, should have a third term.</p>',
       real: 'Real: the writings police found on Schrank and what they said (given here in paraphrase, not his exact words).', fake: 'Invented: finding it in the coat lining yourself.' },
     seidel: { where: 'The packing house', title: 'A Socialist Party handbill', icon: 'flyer',
-      body: '<p>Tucked behind the time clock: a red handbill with a worker’s fist and hammer, calling packing-house hands to vote Socialist.</p>'
-        + '<p>Milwaukee elected Emil Seidel its mayor in 1910, the first Socialist to run a big American city. People called them “sewer socialists” because they cared most about clean water, sewers, parks and honest city government. In 1912 Seidel ran for vice president beside Eugene V. Debs.</p>',
+      body: '<p>Behind the time clock: a red handbill, a worker’s fist and hammer, calling packing-house hands to vote Socialist.</p>'
+        + '<p>In 1910 Milwaukee elected Emil Seidel, the first Socialist mayor of a big American city. These “sewer socialists” cared most about clean water, sewers, parks and honest city government. In 1912 Seidel ran for vice president beside Eugene V. Debs.</p>',
       real: 'Real: Mayor Emil Seidel, the “sewer socialists,” the Debs and Seidel ticket of 1912.', fake: 'Invented: this handbill behind this time clock.' },
     spike: { where: 'The newspaper office', title: 'A wire on Nora’s spike', icon: 'wire',
-      body: '<p>The spike holds the wires the paper killed. The top one, from a stringer in Chicago: “SHOOTER PART OF ANARCHIST RING. MORE TO COME.”</p>'
-        + '<p>Walt’s pencil across it: “Who says? No names, no proof. SPIKED.” A rival paper might have run it anyway, in letters two inches high. That is yellow journalism: a scary headline first, the facts later, or never.</p>',
+      body: '<p>The spike holds the wires the paper killed. On top, from a Chicago stringer: “SHOOTER PART OF ANARCHIST RING. MORE TO COME.”</p>'
+        + '<p>Walt’s pencil across it: “Who says? No names, no proof. SPIKED.” A rival paper might have run it in letters two inches high. That is yellow journalism: a scary headline first, the facts later, or never.</p>',
       real: 'Real: papers did print wild rumors about anarchist plots after shootings like this one.', fake: 'Invented: Nora, Walt, the stringer and this wire.' },
     pinchot: { where: 'The Pfister Hotel', title: 'Pinchot’s forestry pamphlet', icon: 'book',
-      body: '<p>A green pamphlet with an etched forest on the cover, left on a lounge sofa.</p>'
-        + '<p>Gifford Pinchot ran the U.S. Forest Service for Roosevelt and argued that forests, water and coal belong to all the people, not just the companies. In 1910 President Taft fired him after Pinchot publicly attacked Taft’s Interior Secretary. Roosevelt took Pinchot’s side, and the quarrel helped split the Republican Party. In 1912 Pinchot campaigned for the Bull Moose.</p>',
+      body: '<p>A green forestry pamphlet, left on a lounge sofa.</p>'
+        + '<p>Gifford Pinchot ran the U.S. Forest Service for Roosevelt, arguing that forests, water and coal belong to all the people, not just the companies. In 1910 Taft fired him for publicly attacking Taft’s Interior Secretary. Roosevelt took Pinchot’s side, and the quarrel helped split the Republicans. In 1912 Pinchot campaigned for the Bull Moose.</p>',
       real: 'Real: Pinchot, the Forest Service, his firing by Taft in 1910, his work for the Progressives.', fake: 'Invented: a copy left in the Pfister, with Taft in the room.' },
   };
   const ICON = {

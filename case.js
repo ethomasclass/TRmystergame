@@ -12,7 +12,7 @@ window.CASE = {
   clues: {
     case: {
       kind: 'item', title: 'A steel spectacle case', kicker: 'Evidence · sidewalk by the motor car', icon: 'case',
-      body: '<p>Dented deep near one end, as if something struck it hard enough to fold the metal. Inside, the lenses are whole.</p><p>The Colonel carried his spectacles in a case like this, in his breast pocket, beside the folded pages of tonight\'s speech.</p>',
+      body: '<p>Dented deep at one end, as if struck hard enough to fold the metal. The lenses inside are whole.</p><p>The Colonel carried a case like this in his breast pocket, beside the folded pages of tonight\'s speech.</p>',
       note: 'A steel spectacle case, dented deep at one end, lay on the sidewalk by the motor car.', tags: ['schrank'],
     },
     news: {
@@ -27,22 +27,22 @@ window.CASE = {
     },
     note: {
       kind: 'item', title: 'A torn page of notes', kicker: 'Evidence · by the hotel door', icon: 'note',
-      body: '<p>Half a sheet from a cheap pad, folded small, the writing cramped and tidy. Most is torn away. What remains reads, in part: <i>...any man looking for a third term ought to be shot...</i></p><p>The police found pages like this in the shooter\'s pockets.</p><p class="src">The line is from Schrank\'s real notes, which were on him. Dropping a page here is part of the game.</p>',
+      body: '<p>Half a sheet from a cheap pad, folded small, in cramped, tidy writing. Most is torn away. What remains reads: <i>...any man looking for a third term ought to be shot...</i></p><p>The police found pages like this in the shooter\'s pockets.</p><p class="src">The line is from Schrank\'s real notes, which were on him. Dropping a page here is part of the game.</p>',
       note: 'A torn page: "any man looking for a third term ought to be shot". Same words as the notes in Schrank\'s pockets.', tags: ['schrank'],
     },
     register: {
       kind: 'item', title: 'The hotel register', kicker: 'Evidence · front desk, Hotel Gilpatrick', icon: 'note',
-      body: '<img src="assets/lobby/register_page.png" alt="The open hotel register" style="display:block;width:100%;max-width:420px;margin:0 auto 10px"><p>The big leather register lies open at tonight\'s page. Travelling men, a couple from Racine, a party booked for supper upstairs under the Colonel\'s name.</p><p>No man travelling alone from New York has signed it this week. Whoever fired the shot never took a room here: he waited outside, in the street.</p><p class="src">Game addition: the register\'s entries are invented. The Colonel did dine at the Gilpatrick before the speech.</p>',
+      body: '<img src="assets/lobby/register_page.png" alt="The open hotel register" style="display:block;width:100%;max-width:420px;margin:0 auto 10px"><p>The register, open at tonight\'s page: travelling men, a couple from Racine, a supper party upstairs under the Colonel\'s name.</p><p>No lone traveller from New York signed it this week. The shooter took no room here: he waited in the street.</p><p class="src">Game addition: the register\'s entries are invented. The Colonel did dine at the Gilpatrick before the speech.</p>',
       note: 'Hotel register: the shooter never took a room at the Gilpatrick. He waited in the street.', tags: ['schrank'],
     },
     blotter: {
       kind: 'fact', title: 'The booking ledger', kicker: 'Evidence · desk sergeant\'s bench, Central Station', icon: 'paper', image: 'assets/lobby/station_ledger.png',
-      body: '<p>Tonight\'s last entry, in the sergeant\'s heavy hand:</p><p><i>Schrank, John. Of New York. Charge: shooting Theodore Roosevelt with intent to kill. Taken at the Hotel Gilpatrick. Found on him: one .38 Colt revolver, one chamber fired; written papers.</i></p><p>The papers are listed but not copied out. Someone has underlined <i>written papers</i> twice.</p><p class="src">The revolver and the notes in his pockets are the record. The wording of the entry is the game\'s.</p>',
+      body: '<p><i>Schrank, John. Of New York. Charge: shooting Theodore Roosevelt with intent to kill. Taken at the Hotel Gilpatrick. Found on him: one .38 Colt revolver, one chamber fired; written papers.</i></p><p>The papers are not copied out. Someone has underlined <i>written papers</i> twice.</p><p class="src">The revolver and the notes in his pockets are the record. The wording of the entry is the game\'s.</p>',
       note: 'Booking ledger: Schrank of New York. A .38 Colt revolver, one shot fired, and handwritten papers in his pockets.', tags: ['schrank'],
     },
     notes: {
       kind: 'item', title: 'Schrank\'s papers', kicker: 'Evidence · taken from his pockets', icon: 'paper', image: 'assets/lobby/schrank_notes.png',
-      body: '<p>Folded sheets in a cramped hand, taken from the prisoner\'s pockets and laid on the table. The top one is addressed <i>To the people of the United States</i>. Much is crossed out. One idea comes back again and again: no man should be President a third time.</p><p class="src">Schrank really did carry handwritten notes. This page is a recreation for the game, not his real writing.</p>',
+      body: '<p>Folded sheets in a cramped hand, taken from the prisoner\'s pockets. The top one is addressed <i>To the people of the United States</i>. Much is crossed out. One idea keeps coming back: no man should be President a third time.</p><p class="src">Schrank really did carry handwritten notes. This page is a recreation for the game, not his real writing.</p>',
       note: 'Schrank\'s papers: written to "the people of the United States." Again and again: no third term.', tags: ['schrank'],
     },
     program: {
@@ -52,17 +52,17 @@ window.CASE = {
     },
     baer_letter: {
       kind: 'item', title: 'The "divine right" letter', kicker: 'Evidence · the desk in the private car', icon: 'paper', image: 'assets/depot/divine_right_letter.png',
-      body: '<p>A copy of a letter Baer wrote in July 1902, during the coal strike, kept on his desk ten years later. It says the rights of the laboring man will be cared for <i>"not by the labor agitators, but by the Christian men to whom God in His infinite wisdom has given the control of the property interests of the country."</i></p><p>Newspapers mocked it as the "divine right" of the coal barons. It helped turn the country toward the miners, and toward Roosevelt.</p><p class="src">The letter and its words are real (1902). This copy on his desk is the game\'s.</p>',
+      body: '<p>His July 1902 letter from the coal strike, still on his desk ten years on: the laboring man\'s rights will be cared for <i>"not by the labor agitators, but by the Christian men to whom God in His infinite wisdom has given the control of the property interests of the country."</i></p><p>Papers mocked this "divine right" of the coal barons. It helped turn the country toward the miners and Roosevelt.</p><p class="src">The letter and its words are real (1902). This copy on his desk is the game\'s.</p>',
       note: 'Baer keeps his 1902 "divine right" letter on his desk.', tags: ['baer'],
     },
     coal_ledger: {
       kind: 'fact', title: 'A coal company ledger', kicker: 'Evidence · the table in the private car', icon: 'paper', image: 'assets/depot/settlement_ledger.png',
-      body: '<p>A ledger of the Reading\'s coal mines, open on the table. A page for 1902 is marked in red: five months of strike, then the settlement Roosevelt\'s commission gave the miners: a 10 percent raise and a nine-hour day. Roosevelt called it a Square Deal.</p><p class="src">The 1902 strike and the commission\'s award (10% raise, 9-hour day) are real. The ledger is the game\'s.</p>',
+      body: '<p>The Reading\'s coal ledger, open at 1902, marked in red: five months of strike, then the settlement Roosevelt\'s commission gave the miners, a 10 percent raise and a nine-hour day. Roosevelt called it a Square Deal.</p><p class="src">The 1902 strike and the commission\'s award (10% raise, 9-hour day) are real. The ledger is the game\'s.</p>',
       note: 'Coal ledger: 1902 strike, TR forced a 10% raise and a nine-hour day.', tags: ['baer'],
     },
     coal_handbill: {
       kind: 'item', title: 'A lump of coal in a handbill', kicker: 'Evidence · the baggage cart', icon: 'paper', image: 'assets/depot/coal_handbill.png',
-      body: '<p>A lump of hard anthracite coal, wrapped in an old handbill from the 1902 strike: the miners of Pennsylvania calling on the public to back their fight for better pay and shorter hours.</p><p>That strike ran five months. Roosevelt brought owners and miners to the White House, the first President to step into a strike on the side of a fair deal for the workers.</p><p class="src">The 1902 anthracite strike is real. This handbill is the game\'s.</p>',
+      body: '<p>Anthracite coal in a 1902 strike handbill: Pennsylvania\'s miners ask the public to back them for better pay and shorter hours.</p><p>Roosevelt brought both sides to the White House, the first President to step into a strike for a fair deal.</p><p class="src">The 1902 anthracite strike is real. This handbill is the game\'s.</p>',
       note: 'Coal wrapped in a 1902 strike handbill, on Baer\'s baggage cart.', tags: ['baer'],
     },
     porter_log: {
@@ -102,7 +102,7 @@ window.CASE = {
     },
     telegram: {
       kind: 'item', title: 'A Western Union telegram', kicker: 'Evidence · the telegraph desk, the newspaper office', icon: 'paper', image: 'assets/pfister/perkins_telegram.png',
-      body: '<p>A telegram copied out at the wire desk tonight: <b>G W PERKINS WIRES ANOTHER $10,000 TO PROGRESSIVE HQ STOP</b></p><p>George W. Perkins was a partner in J. P. Morgan\'s bank until 1910. In 1912 he was one of the biggest backers of Roosevelt\'s Progressive Party.</p><p class="src">Perkins\'s money for the Bull Moose campaign is real. This telegram is the game\'s.</p>',
+      body: '<p>A telegram copied out at the wire desk tonight: <b>G W PERKINS WIRES ANOTHER $10,000 TO PROGRESSIVE HQ STOP</b></p><p>Perkins was J. P. Morgan\'s partner until 1910. In 1912 he was one of the biggest backers of Roosevelt\'s Progressive Party.</p><p class="src">Perkins\'s money for the Bull Moose campaign is real. This telegram is the game\'s.</p>',
       note: 'Telegram: Perkins wires another $10,000 to Progressive HQ.', tags: ['morgan'],
     },
     certificate: {
@@ -137,7 +137,7 @@ window.CASE = {
     },
     jungle: {
       kind: 'fact', title: '"The Jungle"', kicker: 'Evidence · pinned up in the foreman\'s office', icon: 'paper', image: 'assets/packing/jungle_clipping.png',
-      body: '<p>An old clipping about Upton Sinclair\'s 1906 novel, <i>The Jungle</i>, set in Chicago\'s stockyards. Its scenes of filth and danger shocked the country.</p><p>That same year Roosevelt pushed Congress to pass the Meat Inspection Act and the Pure Food and Drug Act.</p><p class="src">The book and the two laws are real. The clipping is the game\'s; its text is not a real article.</p>',
+      body: '<p>A clipping about Upton Sinclair\'s 1906 novel <i>The Jungle</i>, set in Chicago\'s stockyards. Its scenes of filth and danger shocked the country.</p><p>That same year Roosevelt pushed Congress to pass the Meat Inspection Act and the Pure Food and Drug Act.</p><p class="src">The book and the two laws are real. The clipping is the game\'s; its text is not a real article.</p>',
       note: 'The Jungle (1906) led TR to push the Meat Inspection Act and the Pure Food and Drug Act.', tags: ['armour'],
     },
     company_letter: {
@@ -147,7 +147,7 @@ window.CASE = {
     },
     prisoner: {
       kind: 'fact', title: 'The man in the cell', kicker: 'Holding cells, Central Station', icon: 'paper', image: 'assets/lobby/schrank_card.png',
-      body: '<p>A heavy-set man in a worn brown suit sits on the cot with his hands on his knees. He looks at the floor, not at you.</p><p>His name is John Schrank. Tonight he will not answer you: the chief has him first.</p>',
+      body: '<p>A heavy-set man in a worn brown suit sits on the cot, hands on his knees, looking at the floor, not at you.</p><p>His name is John Schrank. Tonight he will not answer you: the chief has him first.</p>',
       note: 'John Schrank sits in the far cell. Calm. He will not talk tonight.', tags: ['schrank'],
     },
   },
@@ -178,25 +178,25 @@ window.CASE = {
   // notepad (that suspect's tab, plus a note to sort on the Motive board) after the quarrel follow-up.
   policy: {
     morgan: { title: 'Trust-busting: Northern Securities', year: '1904',
-      summary: 'Morgan and other railroad owners joined their railroads into one giant company, a trust, so no one could compete with them. Roosevelt\'s government sued under the Sherman Antitrust Act, and in 1904 the Supreme Court broke the company up.',
-      why: 'It was the first big trust Roosevelt took down. It showed that even the richest banker in America had to answer to the government, and Roosevelt treated Morgan as a rival, not a partner.',
+      summary: 'Morgan and other owners joined their railroads into one giant trust so no one could compete. Roosevelt\'s government sued under the Sherman Antitrust Act, and in 1904 the Supreme Court broke it up.',
+      why: 'His first big trust case: even the richest banker in America had to answer to the government. Roosevelt treated Morgan as a rival, not a partner.',
       real: '"Send your man to my man and they can fix it up." (Morgan to Roosevelt, 1902)',
       note: 'Policy card: TR\'s government broke up Morgan\'s Northern Securities railroad trust (1904).' },
     baer: { title: 'The Square Deal: Coal Strike', year: '1902',
-      summary: 'When 147,000 coal miners went on strike, Roosevelt called the owners and the union to the White House. He was the first president to step in on the workers\' side instead of sending troops to break a strike. Miners won a 10% raise and a 9-hour day, but not recognition of their union.',
+      summary: 'When 147,000 coal miners struck, Roosevelt called owners and union to the White House instead of sending troops to break the strike. Miners won a 10% raise and a 9-hour day, but not recognition of their union.',
       extra: 'Also: the Hepburn Act (1906) let the government cap railroad rates.',
-      why: 'Baer believed owners alone should run their property. Roosevelt forced him to bargain, threatened to have the army run his mines, and later let the government set his railroad\'s prices.',
+      why: 'Baer believed owners alone should run their property. Roosevelt forced him to bargain and threatened to have the army run his mines.',
       real: 'Workers\' rights would be protected by "the Christian men to whom God ... has given the control of the property interests of the country." (Baer, 1902)',
       note: 'Policy card: TR forced Baer to settle the 1902 coal strike; the Hepburn Act (1906) capped his rail rates.' },
     armour: { title: 'Consumer protection: Meat Inspection Act', year: '1906',
-      summary: 'Upton Sinclair\'s novel The Jungle described filthy Chicago packinghouses, and Roosevelt\'s own inspectors confirmed much of it. On June 30, 1906, Congress passed the Meat Inspection Act and the Pure Food and Drug Act, putting federal inspectors inside the plants.',
-      extra: 'Earlier, TR\'s government sued the "beef trust" for fixing prices and won (Swift & Co. v. United States, 1905). Look for the inspection stamp and the Jungle clipping in the packinghouse.',
-      why: 'Government men now watched Armour\'s plants and stamped his meat, and his sales abroad had already dropped. The workers Sinclair wanted to help saw little change.',
+      summary: 'Upton Sinclair\'s novel The Jungle exposed filthy Chicago packinghouses; Roosevelt\'s own inspectors confirmed much of it. On June 30, 1906, Congress passed the Meat Inspection Act and the Pure Food and Drug Act, putting federal inspectors inside.',
+      extra: 'Earlier, TR\'s government beat the "beef trust" in court for fixing prices (Swift & Co. v. United States, 1905). Look for the stamp and the Jungle clipping.',
+      why: 'Government men now watched his plants and stamped his meat, and his sales abroad had already dropped.',
       note: 'Policy card: TR\'s Meat Inspection Act (1906) put government inspectors in Armour\'s plants.' },
     taft: { title: 'The 1912 split: Taft vs. Roosevelt', year: '1909–1912',
-      summary: 'Roosevelt picked Taft to follow him in 1908, then turned on him: Taft kept tariffs high (1909), fired TR\'s friend, chief forester Gifford Pinchot (1910), and sued U.S. Steel over a deal TR had allowed (1911). When the Republicans renominated Taft in 1912, Roosevelt walked out and started the Progressive ("Bull Moose") Party.',
+      summary: 'Roosevelt picked Taft in 1908, then turned on him: Taft kept tariffs high (1909), fired TR\'s friend Gifford Pinchot (1910) and sued U.S. Steel over a deal TR had allowed (1911). When the Republicans renominated Taft in 1912, Roosevelt walked out and started the Progressive ("Bull Moose") Party.',
       extra: 'See the newsroom wall: the Pinchot, U.S. Steel and "rat in a corner" clippings.',
-      why: 'Roosevelt\'s new party split the Republican vote and was likely to cost Taft the White House. Taft brought more antitrust suits than TR, but TR got the credit.',
+      why: 'Roosevelt\'s party split the Republican vote, likely costing Taft the White House. Taft brought more antitrust suits than TR, but TR got the credit.',
       real: '"Even a rat in a corner will fight." (Taft, 1912)',
       note: 'Policy card: TR left the Republicans in 1912 and split Taft\'s vote with the Bull Moose Party.' },
   },

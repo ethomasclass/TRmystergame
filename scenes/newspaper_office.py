@@ -48,7 +48,7 @@ for k, y in enumerate(CLIP_Y):
     POINTS[f"clip{k}_stand"] = (X0 + 1.2, y, 0.0)
 
 
-ST_X1 = 0.45      # the pressroom stair runs down the pit's west wall, between PIT_X0 and here
+ST_X1 = 0.7       # the pressroom stair (widened Dec 14: room for two people to pass) runs down the pit's west wall, between PIT_X0 and here
 PIT_X0, PIT_X1, PIT_Y1, PIT_Z = -0.85, 4.6, -1.0, -2.6     # the pressroom below, open at the front right
 
 

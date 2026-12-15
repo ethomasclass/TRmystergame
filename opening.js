@@ -213,7 +213,7 @@
 .opLock{position:absolute;right:26px;bottom:22px;width:54px;height:54px;border-radius:50%;border:2px solid #8a6a3a;background:radial-gradient(circle at 35% 30%,#f6d98c,#a8792c 60%,#5a3c12);cursor:pointer;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 .opLock:focus-visible{outline:3px solid #e8a24a;outline-offset:3px}
 .opHint{position:absolute;right:60px;bottom:40px;font:italic 24px 'IM Fell English',serif;color:#cdbb92;text-shadow:0 2px 6px #000}
-.opSide{left:1150px;bottom:40px;width:730px;max-height:1000px;padding:34px 46px 30px;overflow:auto}
+.opSide{left:1150px;bottom:40px;width:730px;max-height:1000px;padding:34px 46px 30px;overflow-y:auto;overflow-x:hidden}
 .opRow{display:flex;align-items:center;gap:16px;margin:12px 0;font-size:27px}
 .opRow > span:first-child{width:230px;flex:none}
 .opSeg{display:inline-flex;border:2px solid #8a6a3a;border-radius:6px;overflow:hidden}
@@ -560,7 +560,7 @@
     box.innerHTML = '';
     if (!skipped) {
       $('opEx').innerHTML = ezh(`<div class="art"><img src="assets/intrigue/speech.png" alt="The folded speech with the bullet hole"><p>His speech: fifty pages, folded double in his coat pocket. The bullet went straight through.</p></div>
-        <div class="art"><img src="assets/intrigue/spectacle_case.png" alt="The steel spectacle case"><p>His steel spectacle case, in the same pocket. Dented, not pierced.</p></div>`);
+        <div class="art"><img src="assets/intrigue/spectacle_case.png" alt="The steel spectacle case"><p>His steel spectacle case, in the same pocket. The bullet went through it too.</p></div>`);
       if (window.Easy) $('opEx').querySelector('p').insertAdjacentHTML('afterend', Easy.doc('assets/intrigue/speech.png'));
       $('opExCap').textContent = ez('These are real. Together they slowed the bullet enough to save his life.');
       $('opEx').classList.add('on'); await beat(8000); $('opEx').classList.remove('on'); await wait(700);

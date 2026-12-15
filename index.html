@@ -77,7 +77,7 @@ body{display:grid;place-items:center;font-family:"IM Fell English",Georgia,serif
 #dlgBox .bl{left:calc(var(--u)*-14);bottom:calc(var(--u)*-14);transform:scaleY(-1)}#dlgBox .br{right:calc(var(--u)*-14);bottom:calc(var(--u)*-14);transform:scale(-1)}
 #dlgText{font:calc(var(--u)*29)/1.36 "IM Fell English",Georgia,serif;min-height:calc(var(--u)*118);max-width:calc(var(--u)*1100)}
 #dlgChoices{list-style:none;margin:calc(var(--u)*14) 0 0;padding:0;display:grid;gap:calc(var(--u)*6)}
-#dlgChoices:has(> :nth-child(7)){grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*18)}   /* seven or more answers: two columns so nothing drops off the plate */
+#dlgChoices:has(> :nth-child(6)){grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*18)}   /* six or more answers: two columns so nothing drops off the plate */
 body:has(#dlg.on) #lowBtn{display:none}
 #dlgChoices button{display:flex;gap:calc(var(--u)*14);align-items:baseline;width:100%;text-align:left;background:none;border:0;padding:calc(var(--u)*4) calc(var(--u)*10);
  font:calc(var(--u)*25)/1.2 "IM Fell English",Georgia,serif;color:#3b2a16;cursor:pointer;border-radius:calc(var(--u)*4);min-height:calc(var(--u)*40)}

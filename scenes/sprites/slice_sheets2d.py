@@ -23,6 +23,48 @@ def ext(m):
     y, x = np.nonzero(m); return np.percentile(x, 1), np.percentile(x, 99), y.min(), y.max()
 
 
+def relayout(p, tpl, J, W, H):
+    """A painted sheet that came back in another shape (Flow returns squares): find each painted figure, read them in rows
+    left to right, and paste each one into its template cell at the template figure's height, standing on its feet."""
+    a = np.asarray(p).astype(int)
+    bg = np.median(np.concatenate([a[:8].reshape(-1, 3), a[-8:].reshape(-1, 3), a[:, :8].reshape(-1, 3), a[:, -8:].reshape(-1, 3)]), axis=0)
+    m = np.abs(a - bg).max(axis=2) > 26
+    m = ndi.binary_opening(m, iterations=2)
+    cells = J["cells"]; rows = sorted({c["box"][1] for c in cells}); want = len(cells); per = want // len(rows)
+    out = Image.new("RGB", (W, H), tuple(int(v) for v in bg))
+    # rows of figures: bands of painted rows split at the emptiest line between them
+    rp = m.sum(1).astype(float); nb = len(rows)
+    cuts = [0] + [int(np.argmin(rp[int(a.shape[0] * (r + .5) / nb):int(a.shape[0] * (r + 1.5) / nb)]) + a.shape[0] * (r + .5) / nb) for r in range(nb - 1)] + [a.shape[0]]
+    banded = []
+    for r in range(nb):
+        y0b, y1b = cuts[r], cuts[r + 1]; cp = ndi.uniform_filter1d(m[y0b:y1b].sum(0).astype(float), 9)
+        xs_ = np.nonzero(cp > 0)[0]; L, R = xs_.min(), xs_.max()
+        # split points: the emptiest columns near the even divisions between L and R
+        sp = [L]
+        for j in range(1, per):
+            g = L + (R - L) * j / per; w0, w1 = int(g - (R - L) / per * .35), int(g + (R - L) / per * .35)
+            sp.append(w0 + int(np.argmin(cp[w0:w1])))
+        sp.append(R + 1)
+        band = []
+        for j in range(per):
+            sub = m[y0b:y1b, sp[j]:sp[j + 1]]; yy_, xx_ = np.nonzero(sub)
+            band.append(((slice(y0b + yy_.min(), y0b + yy_.max() + 1), slice(sp[j] + xx_.min(), sp[j] + xx_.max() + 1)), sub.sum()))
+        banded.append(band)
+    by_cell = sorted(cells, key=lambda c: (c["box"][1], c["box"][0]))
+    for c, f in zip(by_cell, [f for band in banded for f in band]):
+        x0, y0, x1, y1 = c["box"]; t = sil(tpl[y0:y1, x0:x1], 12); ty, tx = np.nonzero(t)
+        ys, xs = f[0]; crop = p.crop((xs.start, ys.start, xs.stop, ys.stop))
+        fm = m[ys, xs]; fy, fx = np.nonzero(fm)
+        cm = Image.fromarray((fm * 255).astype(np.uint8)); bgc = Image.new("RGB", crop.size, tuple(int(v) for v in bg)); crop = Image.composite(crop, bgc, cm)
+        k = (ty.max() - ty.min()) / max(1, fy.max() - fy.min())
+        crop = crop.resize((max(1, round(crop.width * k)), max(1, round(crop.height * k))), Image.LANCZOS)
+        # feet on the template's feet, centre over the template's centre
+        px = x0 + (tx.min() + tx.max()) / 2 - (fx.min() + fx.max()) / 2 * k
+        py = y0 + ty.max() - fy.max() * k
+        cm2 = cm.resize(crop.size, Image.LANCZOS); out.paste(crop, (round(px), round(py)), cm2)
+    return out
+
+
 frames, report = {}, []
 ANCHOR = json.load(open(os.path.join(os.path.dirname(out.rstrip("/\\")), "ink", char + ".json")))["anchor"]
 SHEETS = [s for s in ("idle", "walk_a", "walk_b", "walk_c", "walk_d", "examine", "talk", "notes")
@@ -36,6 +78,7 @@ for sheet in SHEETS:
     if SELF: pa = tpl
     else:
         p = Image.open(base + "_painted.jpg").convert("RGB")
+        if abs(p.width / p.height - W / H) > 0.1: p = relayout(p, tpl, J, W, H)   # Flow sometimes repacks the sheet into a square: put each figure back in its cell
         p2 = p.resize((W, round(p.height * W / p.width)), Image.LANCZOS)
         c = Image.new("RGB", (W, H), (128, 128, 128)); c.paste(p2, (0, (H - p2.height) // 2)); pa = np.asarray(c)
     for c in J["cells"]:
@@ -44,7 +87,7 @@ for sheet in SHEETS:
         gap = t & ndi.binary_opening(np.abs(tc.astype(int) - 128).max(axis=2) <= 12, iterations=2)   # daylight between the legs or under an arm
         # background colour from the cell's own rim, so an off-grey Flow background still keys
         bg = np.median(np.concatenate([q[:6].reshape(-1, 3), q[:, :6].reshape(-1, 3), q[:, -6:].reshape(-1, 3)]), axis=0)
-        q = np.clip(q.astype(float) - bg + 128, 0, 255)
+        qc = q.astype(float); q = np.clip(qc - bg + 128, 0, 255)      # q: for finding the figure; qc: its real colours
         s = sil(q, 24)
         a, b = ext(t), ext(s)
         sx, sy = (b[1] - b[0]) / (a[1] - a[0]), (b[3] - b[2]) / (a[3] - a[2])
@@ -67,7 +110,7 @@ for sheet in SHEETS:
                         if l > best + 1e-5: v, best, go = n, l, True
         sx, sy = v[0], v[1]
         co = [a[3] + v[3] + (yy - a[3]) * sy, a[0] + v[2] + (xx - a[0]) * sx]
-        w = np.stack([ndi.map_coordinates(q[..., i], co, order=1, cval=128) for i in range(3)], axis=2)
+        w = np.stack([ndi.map_coordinates(qc[..., i], co, order=1, cval=128) for i in range(3)], axis=2)
         sw = ndi.map_coordinates(s.astype(float), co, order=1) > 0.5
         core = ndi.binary_erosion(sw, iterations=3) & ~ndi.binary_dilation(gap, iterations=3)
         if (t & sw).sum() / (t | sw).sum() < .975: t = sw & ndi.binary_dilation(t, iterations=16)     # the painter changed the outline: keep theirs
@@ -214,11 +257,18 @@ def pick(an, d, i):
 
 
 
-F = ref["frame"]; S = Image.new("RGBA", (F * max(a["frames"] for a in ref["anims"].values()), F * (max(a["row"] for a in ref["anims"].values()) + 8)), (0, 0, 0, 0))
-for an, A in ref["anims"].items():
-    for d in range(8):
-        for i in range(A["frames"]):
-            S.paste(pick(an, d, i), (i * F, (A["row"] + d) * F))
+F = ref["frame"]
+if ref.get("townsfolk"):      # background townsfolk stand in place: one row of idle frames per facing they use, same size as their 3D sheet
+    TOWN_DIR = {0: int(os.environ.get("BMC_TOWN0", 5)), 1: int(os.environ.get("BMC_TOWN1", 7))}   # their sheet's two facings are three-quarter views toward us
+    D = ref["directions"]; S = Image.new("RGBA", (F * 8, F * len(D)), (0, 0, 0, 0))
+    for r, d in enumerate(D):
+        for i in range(8): S.paste(pick("idle", TOWN_DIR.get(d, d), i), (i * F, r * F))
+else:
+    S = Image.new("RGBA", (F * max(a["frames"] for a in ref["anims"].values()), F * (max(a["row"] for a in ref["anims"].values()) + 8)), (0, 0, 0, 0))
+    for an, A in ref["anims"].items():
+        for d in range(8):
+            for i in range(A["frames"]):
+                S.paste(pick(an, d, i), (i * F, (A["row"] + d) * F))
 os.makedirs(out, exist_ok=True)
 S.save(os.path.join(out, char + ".png")); json.dump(ref, open(os.path.join(out, char + ".json"), "w"))
 for r in report: print(*r)

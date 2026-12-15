@@ -111,10 +111,10 @@ def room(c, M):
     S.light("east_fill", (X1 + 3.0, 0.5, 2.0), 260, (0.35, 0.6, 0.85), 2.0)
     # front: a low wall with a marble cap, open at the entrance; a tiled vestibule outside
     for k, (x0, x1) in enumerate(((X0, DOOR[0]), (DOOR[1], X1))):
-        box(f"front{k}", (x0, Y0 - 0.25, 0), (x1, Y0, 0.6), c, M["plaster"], bev=0)
-        box(f"frontcap{k}", (x0 - 0.02, Y0 - 0.3, 0.6), (x1 + 0.02, Y0 + 0.05, 0.72), c, M["marble"], bev=0.02)
-    box("eastlow", (X1, Y0, 0), (X1 + 0.25, -2.9, 0.6), c, M["plaster"], bev=0)
-    box("eastlowcap", (X1 - 0.05, Y0 - 0.3, 0.6), (X1 + 0.3, -2.9, 0.72), c, M["marble"], bev=0.02)
+        box(f"front{k}", (x0, Y0 - 0.25, 0), (x1, Y0, 0.38), c, M["plaster"], bev=0)
+        box(f"frontcap{k}", (x0 - 0.02, Y0 - 0.3, 0.38), (x1 + 0.02, Y0 + 0.05, 0.48), c, M["marble"], bev=0.02)
+    box("eastlow", (X1, Y0, 0), (X1 + 0.25, -2.9, 0.38), c, M["plaster"], bev=0)
+    box("eastlowcap", (X1 - 0.05, Y0 - 0.3, 0.38), (X1 + 0.3, -2.9, 0.48), c, M["marble"], bev=0.02)
     box("vestibule", (DOOR[0] - 0.3, Y0 - 1.6, -0.2), (DOOR[1] + 0.3, Y0 + 0.02, 0.0), c, M["checker"], walk=True, bev=0)
     box("vest_entry", (DOOR[0], Y0 - 0.3, -0.05), (DOOR[1], Y0 + 0.6, 0.004), c, M["checker"], walk=True, bev=0)
 

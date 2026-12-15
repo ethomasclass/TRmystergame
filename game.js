@@ -216,7 +216,7 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
       castPx = got; castPx.total = list.length;
     }
     cast2d = !cast2d; for (const c of castPx) c.px.set(cast2d ? c.d2 : c.d3);
-    HEADS.clear(); btn.textContent = 'All characters: ' + (cast2d ? '2D painted (' + castPx.total + ' of 15 ready)' : '3D paint'); };
+    HEADS.clear(); SPRC.clear(); btn.textContent = 'All characters: ' + (cast2d ? '2D painted (' + castPx.total + ' ready)' : '3D paint'); };
   const npcPx = npcImg ? inkSheet(pixels(npcImg), npcImg.width) : null, npcW = npcImg ? npcImg.width : 0;
   const SHEETS = {};
   for (const k in extra) SHEETS[k] = { meta: extra[k].meta, px: inkSheet(pixels(extra[k].img), extra[k].img.width), w: extra[k].img.width };
@@ -379,7 +379,18 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
     const hb = (V || wantBox) ? headOf(src, srcW, col, row) : null, dyeFrom = V && V.tint && hb ? hb.top + hb.fh * 0.16 : 1e9;
     const tr = V && V.tint ? V.tint[0] : 1, tg = V && V.tint ? V.tint[1] : 1, tb = V && V.tint ? V.tint[2] : 1;
     const dyeK = cast2d ? 0.5 : 1, dyeL = cast2d ? 3 / (tr + tg + tb) : 1.05;
-    let shown = 0, all = 0; const slack = onStep ? 0.36 : BIAS, gA = ghost ? ghost.a : 0; onStep = false;
+    const gA0 = ghost ? ghost.a : 0;
+    // off screen: nothing to draw (the head box is not needed there either)
+    if (ox > cam.drawnX + VW || ox + FPS < cam.drawnX || oy > cam.drawnY + VH || oy + FPS < cam.drawnY) { onStep = false; if (hb) lastBox = null; return; }
+    // the same frame at the same spot as last time (people standing about): reuse the finished pixels
+    let sid = SRCID.get(src); if (!sid) { sid = ++srcN; SRCID.set(src, sid); }
+    const key = sid + ',' + col + ',' + row + ',' + ox + ',' + oy + ',' + (V ? V.ws + ':' + V.hs + ':' + V.tint : '') + ',' + Math.round(mr * 200) + ',' + Math.round(mg * 200) + ',' + Math.round(mb * 200) + ',' + Math.round(footD * 100) + ',' + (onStep ? 1 : 0) + ',' + (gA0 > 0.02 ? Math.round(gA0 * 20) : 0);
+    const hit = SPRC.get(key);
+    if (hit) { onStep = false; fg.drawImage(hit.cv, ox, oy); if (ghost) ghost.a += ((hit.ratio < 0.45 ? 1 : 0) - ghost.a) * 0.12;
+      if (hb) { const ax0 = dMeta.anchor[0], ay0 = dMeta.anchor[1], X = v => ox + AX + (v - ax0) * SPR_S * ws, Yy = v => oy + AY + (v - ay0) * SPR_S * hs;
+        lastBox = hb.top < 0 ? null : { hx: X(hb.hx), face: X(hb.face), faceLow: X(hb.faceLow), body: X(hb.body), top: Yy(hb.top), fy, H: fy - Yy(hb.top), ox, oy, ws }; }
+      return; }
+    let shown = 0, all = 0; const slack = onStep ? 0.36 : BIAS, gA = gA0; onStep = false;
     for (let y = 0; y < FPS; y++) {
       const Y = oy + y, rowOut = y * FPS * 4;
       const inY = Y >= 0 && Y < H, dy = (fy - Y) / PPM;
@@ -410,6 +421,8 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
     if (ctxLost(sx2)) { scratch = document.createElement('canvas'); scratch.width = scratch.height = FPS; sx2 = scratch.getContext('2d'); }
     sx2.putImageData(out, 0, 0);
     fg.drawImage(scratch, ox, oy);
+    { let e = SPRC.size >= 96 ? SPRC.keys().next().value : null, cv; if (e != null) { cv = SPRC.get(e).cv; SPRC.delete(e); } else { cv = document.createElement('canvas'); cv.width = cv.height = FPS; }
+      const cx = cv.getContext('2d'); cx.clearRect(0, 0, FPS, FPS); cx.drawImage(scratch, 0, 0); SPRC.set(key, { cv, ratio: all ? shown / all : 1 }); }
     if (hb) {
       const ax0 = dMeta.anchor[0], ay0 = dMeta.anchor[1], X = v => ox + AX + (v - ax0) * SPR_S * ws, Yy = v => oy + AY + (v - ay0) * SPR_S * hs;
       lastBox = hb.top < 0 ? null : { hx: X(hb.hx), face: X(hb.face), faceLow: X(hb.faceLow), body: X(hb.body), top: Yy(hb.top), fy, H: fy - Yy(hb.top), ox, oy, ws };
@@ -417,6 +430,7 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
   }
   let onStep = false;   // on a stair the next tread may cut a shoe: allow the feet more slack
   let wantBox = false, lastBox = null, curVar = null; const HEADS = new Map();
+  const SPRC = new Map(), SRCID = new WeakMap(); let srcN = 0;   // finished sprite frames, reused while a figure stands still
   // ---- signature idles for the four bosses: Morgan's cigar, Taft's waistcoat, Baer's lump of coal, Armour's hat
   const GEST_KINDS = new Set(['morgan', 'taft', 'baer', 'armour']), gParts = [];
   const sideOf = d => (d === 0 || d === 1 || d === 7) ? -1 : (d === 3 || d === 4 || d === 5) ? 1 : 0;
@@ -503,6 +517,15 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
     g.addColorStop(0, 'rgba(0,0,0,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     fg.save(); fg.translate(x, y); fg.scale(1, 0.5); fg.translate(-x, -y);
     fg.fillStyle = g; fg.beginPath(); fg.arc(x, y, 30 * s, 0, 7); fg.fill(); fg.restore();
+    if (LIT) {   // a soft cast shadow falling away from the room's brightest lamp nearby, so every figure agrees with the painted light
+      let gx = 0, gy = 0, sum = 0; for (let a = 0; a < 8; a++) { const c = Math.cos(a * Math.PI / 4), n = Math.sin(a * Math.PI / 4), v = litAt(Math.max(0, Math.min(W - 1, x + c * 120)), Math.max(0, Math.min(H - 1, y + n * 60)))[0]; gx += c * v; gy += n * v; sum += v; }
+      const m = Math.hypot(gx, gy), k = sum > 0 ? Math.min(1, m / sum * 4) : 0;
+      if (k > 0.08) { const ux = -gx / m, uy = -gy / m, len = 34 * s * (0.6 + k);
+        const cx = x + ux * len * 0.55, cy = y + uy * len * 0.28, sh = fg.createRadialGradient(cx, cy, 2, cx, cy, len);
+        sh.addColorStop(0, `rgba(0,0,0,${0.22 * k})`); sh.addColorStop(1, 'rgba(0,0,0,0)');
+        fg.save(); fg.translate(cx, cy); fg.rotate(Math.atan2(uy * 0.5, ux)); fg.scale(1, 0.32); fg.translate(-cx, -cy);
+        fg.fillStyle = sh; fg.beginPath(); fg.arc(cx, cy, len, 0, 7); fg.fill(); fg.restore(); }
+    }
   }
 
   // ---- story content
@@ -530,7 +553,7 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
   const hotspots = [
     { id: 'case', obj: 'o-case', x: P.clue_case.x, y: P.clue_case.y, r: 34, label: 'Spectacle case', stand: [P.clue_case.x - 30, P.clue_case.y + 26],
       kicker: 'Evidence · sidewalk by the motor car', title: 'A steel spectacle case',
-      body: '<p>Dented deep near one end, as if something struck it hard enough to fold the metal. Inside, the lenses are whole.</p><p>The Colonel carried his spectacles in a case like this, in his breast pocket, beside the folded pages of tonight\'s speech.</p><p class="note">Who dropped it here, and when?</p>' },
+      body: '<p>Dented deep at one end, as if struck hard enough to fold the metal. The lenses inside are whole.</p><p>The Colonel carried a case like this in his breast pocket, beside the folded pages of tonight\'s speech.</p><p class="note">Who dropped it here, and when?</p>' },
     { id: 'news', obj: 'o-news', x: P.clue_newsstand.x, y: P.clue_newsstand.y, r: 44, label: 'Newsstand', stand: [P.clue_newsstand.x - 60, P.clue_newsstand.y + 70],
       kicker: 'Evidence · corner newsstand', title: 'The evening paper',
       body: '<p>A stack of the evening edition, still bundled. The front page announces that Colonel Roosevelt will speak tonight at the Auditorium.</p><p>Anyone who bought a copy knew where he was staying and when he would leave.</p><p class="note">The route was no secret.</p>' },
@@ -597,19 +620,19 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
                   { id: 'note', obj: 'o-note', x: nx, y: ny, r: 30, label: 'Scrap of paper', stand: [nx - 40, ny + 30] });
   } else { $('o-bill').remove(); $('o-note').remove(); }
   if (LIVE && !LOBBY) {   // the map: by streetcar to the packing house in the Menomonee Valley
-    const li = document.createElement('li'); li.id = 'o-packing'; li.className = 'maplink';
+    const li = document.createElement('li'); li.id = 'go-packing'; li.className = 'maplink';
     li.innerHTML = 'Menomonee Valley packing house <small>(take the streetcar: click here)</small>';
     li.style.cursor = 'pointer'; li.style.pointerEvents = 'auto'; li.onclick = e => { e.stopPropagation(); goScene('packing', 'street'); };
     $('o-case').parentNode.appendChild(li);
-    const ld = document.createElement('li'); ld.id = 'o-depot'; ld.className = 'maplink';
+    const ld = document.createElement('li'); ld.id = 'go-depot'; ld.className = 'maplink';
     ld.innerHTML = 'Union Depot <small>(a cab to the rail yards: click here)</small>';
     ld.style.cursor = 'pointer'; ld.style.pointerEvents = 'auto'; ld.onclick = e => { e.stopPropagation(); goScene('depot', 'street'); };
     $('o-case').parentNode.appendChild(ld);
-    const ln = document.createElement('li'); ln.id = 'o-news'; ln.className = 'maplink';
+    const ln = document.createElement('li'); ln.id = 'go-news'; ln.className = 'maplink';
     ln.innerHTML = 'The newspaper office <small>(around the corner: click here)</small>';
     ln.style.cursor = 'pointer'; ln.style.pointerEvents = 'auto'; ln.onclick = e => { e.stopPropagation(); goScene('news', 'street'); };
     $('o-case').parentNode.appendChild(ln);
-    const lp = document.createElement('li'); lp.id = 'o-pfister'; lp.className = 'maplink';
+    const lp = document.createElement('li'); lp.id = 'go-pfister'; lp.className = 'maplink';
     lp.innerHTML = 'The Pfister Hotel <small>(a cab up Wisconsin Avenue: click here)</small>';
     lp.style.cursor = 'pointer'; lp.style.pointerEvents = 'auto'; lp.onclick = e => { e.stopPropagation(); goScene('pfister', 'street'); };
     $('o-case').parentNode.appendChild(lp);
@@ -629,6 +652,14 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
     const SZ = { pin: 34, faith: 48, pinchot: 48, dream: 36, seidel: 42, bear: 42, spike: 48 };
     for (const [egg, label, x, y, stx, sty] of EGG_AT) { const img = new Image(); img.src = 'assets/eggs/' + egg + '_prop.png';
       hotspots.push({ id: 'egg_' + egg, egg, obj: null, x, y, r: Math.max(26, (SZ[egg] || 42) * 0.62), label, stand: [stx ?? x, sty ?? y + 40], img, sz: SZ[egg] || 42 }); }
+  }
+  // a piece of real history on the street wall: not a clue, not counted, takes no time (Dec 14)
+  if (LIVE && !LOBBY && !STATION && !PACKING && !PFISTER && !DEPOT && !NEWS) {
+    const st = nearestWalkable(1040, 560) || { x: 1040, y: 560 };
+    hotspots.push({ id: 'poster', info: true, obj: null, x: 1120, y: 300, r: 40, label: 'Rally handbill on the wall', stand: [st.x, st.y],
+      kicker: 'Real history · on the wall', title: 'Roosevelt speaks tonight',
+      body: '<p>In 1912, for the first time, voters in about a dozen states picked their party\'s candidate in primary elections. Roosevelt won nine of them.</p>'
+        + '<p>Party bosses still chose Taft, so Roosevelt formed a new party.</p><p class="note">Primaries were a Progressive idea: let the voters decide, not the bosses.</p>' });
   }
   // the height to stand at comes with the room's own marker, if the spot was placed from one
   const standZ = h => { if (h.stand[2] != null) return h.stand[2]; if (!scene.nav) return null; let b = null, bd = 60;
@@ -786,6 +817,9 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
     });
   }
   function openCard(h) {
+    if (h.info) {   // history on the wall: a plain card, no clock, no clue count
+      $('cardKicker').textContent = ez(h.kicker); $('cardTitle').textContent = ez(h.title); $('cardBody').innerHTML = ezh(h.body);
+      $('card').classList.add('on'); cardOpen = true; $('cardClose').focus(); seen.add(h.id); return; }
     if (h.board && window.Casebook) return openBoard(h);
     if (h.egg && window.Score) { cardOpen = true; seen.add(h.id); Score.egg.onClose = () => { cardOpen = false; }; Score.egg(h.egg); return; }
     if (LIVE && window.Casebook) {
@@ -1624,6 +1658,6 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
       if (demo === 'pad') Casebook.openPad();
       if (demo === 'present') { window.__keepStamp = true; openDialog(); clearInterval(typing); typing = null; presented('bill'); setTimeout(() => typeDone && typeDone(), 50); }
     }, 300); }
-  window.__game = { goTo, renewCanvases, DBG, towns, get npcSpot() { return npcSpot; }, FPS, VW, hit, simulate, det, cam, hotspots, npc, astar, nearestWalkable, smooth, footDepth, floorAt, cellAt, hz, UPX, reachFrom: n => { const r = new Uint8Array(NC), q = [n]; r[n] = 1; while (q.length) { const i = q.pop(); for (const [a, b] of D4) { const j = link(i, a, b); if (j >= 0 && !r[j]) { r[j] = 1; q.push(j); } } } return r; }, put, P, depthAt, walk, actors, openDialog, get otto() { return otto; }, get grey() { return grey; }, arrive, presented: id => presented(id) };
+  window.__game = { goTo, renewCanvases, DBG, towns, get grey() { return grey; }, get npcSpot() { return npcSpot; }, FPS, VW, hit, simulate, det, cam, hotspots, npc, astar, nearestWalkable, smooth, footDepth, floorAt, cellAt, hz, UPX, reachFrom: n => { const r = new Uint8Array(NC), q = [n]; r[n] = 1; while (q.length) { const i = q.pop(); for (const [a, b] of D4) { const j = link(i, a, b); if (j >= 0 && !r[j]) { r[j] = 1; q.push(j); } } } return r; }, put, P, depthAt, walk, actors, openDialog, get otto() { return otto; }, get grey() { return grey; }, arrive, presented: id => presented(id) };
 }
 }

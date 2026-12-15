@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bull Moose Case: paint templates</title>
+<style>body{margin:0;background:#211c17;color:#efe4c8;font:16px/1.5 Georgia,serif}main{max-width:1300px;margin:0 auto;padding:28px 24px 60px}h1{font-weight:normal}
+.lede{color:#cbbd9c;max-width:900px}figure{margin:26px 0;background:#2c251e;border:1px solid #4a3d2b;border-radius:6px;overflow:hidden}figure img{width:100%;display:block}
+figcaption{padding:10px 14px}a{color:#e8c47a}</style></head><body><main>
+<h1>Paint templates</h1>
+<p class="lede">Each sheet is the character's 3D model as a flat clay figure: front, side and back, from the exact orthographic cameras the game uses to project paint. All three views share one scale. The sheet is 1920x1080 on mid-grey, with no floor line and no text. Side views face right.</p>
+<p class="lede">Paint over the figure and keep every outline where it is: same size, same position, same pose, hands empty. The painting then goes back onto the model 1:1, with no stretching. Keep the background plain mid-grey.</p>
+<p class="lede">Each sheet's JSON file holds its camera data for the projection.</p>
+<div id="list"></div></main>
+<script>
+const C=[['morgan','J. P. Morgan'],['taft','William Howard Taft'],['schrank','John Schrank'],['baer','George F. Baer'],['armour','J. Ogden Armour'],['detective','The player detective'],['clerk','Henry Baum, night clerk'],['sergeant','Sgt. Patrick Doyle'],['editor','Walt Kessler'],['operator','Nora Brennan'],['otto','Otto Kessler'],['police','Patrolman (crowd)'],['worker','Worker (crowd)'],['gent','Gentleman (crowd)'],['woman','Woman (crowd)']];
+document.getElementById('list').innerHTML=C.map(([k,n])=>`<figure><img src="${k}_template.png" alt="${n} paint template"><figcaption><b>${n}</b> · ${k}_template.png · ${k}_template.json</figcaption></figure>`).join('');
+// minor figures: pose sheets only (idle, walk_a, walk_b; talk where the figure speaks). Five facings per row: S, SW, W, NW, N.
+const M=[['newsboy','A newsboy',['idle','walk_a','walk_b']],['patrolman','Patrolman Keane (street and station)',['idle','walk_a','walk_b']],['bellhop','A bellhop',['idle','walk_a','walk_b']],['pullman_porter','A Pullman porter',['idle','walk_a','walk_b']],['typesetter','Gus, the Linotype man',['idle','walk_a','walk_b']],['packing_worker','A packing-house hand',['idle','walk_a','walk_b']],['greycoat','The man in the grey coat (Frank Dunne)',['idle','walk_a','walk_b','talk']]];
+document.getElementById('list').insertAdjacentHTML('beforeend','<h2 style="font-weight:normal;margin-top:48px">Minor figures: pose sheets</h2><p class="lede">Each sheet is 1920x1080 on mid-grey, five facings left to right (S, SW, W, NW, N). Paint over each figure and keep every outline where it is. The JSON file maps each cell back to the game frame.</p>'+M.map(([k,n,s])=>s.map(t=>`<figure><img src="${k}_sheet_${t}_template.png" alt="${n} ${t} sheet"><figcaption><b>${n}</b> · ${t} · ${k}_sheet_${t}_template.png · ${k}_sheet_${t}_template.json</figcaption></figure>`).join('')).join(''));
+</script></body></html>

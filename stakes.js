@@ -19,15 +19,15 @@
       + '<div style="font:700 13px Georgia;letter-spacing:.2em">THE EVENING WIRE &middot; SIX O\'CLOCK EXTRA &middot; ONE CENT</div>'
       + '<div style="font:900 34px/1 \'IM Fell English SC\',Georgia,serif;margin:6px 0;color:#7a1a10">MORGAN BEHIND SHOT</div>'
       + '<div style="font-style:italic;font-size:15px">Wall Street king "wanted Colonel silenced," say friends of the Wire</div></div>'
-      + '<p>A wet proof sheet, smuggled out of the <i>Wire</i>\'s pressroom by one of Nora\'s delivery boys. No names, no evidence, just "friends of the Wire."</p>'
-      + '<p>Walt: "Dunne\'s paper runs this at six. If we beat them to the street with real evidence, the Wire spikes it. If we don\'t, half of Milwaukee will believe it by breakfast."</p>'
+      + '<p>A wet proof, smuggled out of the <i>Wire</i>\'s pressroom by one of Nora\'s delivery boys. No names, no evidence.</p>'
+      + '<p>Walt: "Dunne\'s paper runs this at six. Beat them to the street with real evidence and the Wire spikes it."</p>'
       + '<p class="src">Game addition: the Evening Wire and its headline are invented.</p>',
     note: 'The Evening Wire will run "MORGAN BEHIND SHOT" at six, with no evidence. File first, with evidence, and they spike it.', tags: ['morgan'],
   };
   C.clues.crank_wire = {
     kind: 'note', title: 'The unsigned wire, traced', kicker: 'Evidence · Central Police Station', icon: 'note',
-    body: '<p>The police traced "THE JOB IS NOT FINISHED." It was sent from the Third Street office at 8:41 by a man the clerk remembered: drunk, loud, and cheering. Patrolmen found him asleep in Rollfink\'s saloon.</p>'
-      + '<p>He had no gun, no friends in high places and no memory of the wire. A crank. The Colonel\'s train is safe.</p>'
+    body: '<p>Police traced "THE JOB IS NOT FINISHED." to the Third Street office at 8:41, sent by a drunk, cheering man. Patrolmen found him asleep in Rollfink\'s saloon.</p>'
+      + '<p>No gun, no friends in high places, no memory of the wire. A crank. The Colonel\'s train is safe.</p>'
       + '<p class="src">Game addition: the wire and the man who sent it are invented. Cranks did write to famous men after the shooting.</p>',
     note: 'The "job is not finished" wire was a crank: a drunk from Rollfink\'s saloon. No plot behind it.', tags: ['schrank'],
   };
@@ -131,9 +131,9 @@
   }
   function aha() {
     S.aha = true; save();
-    card('stAha', `<div class="k">The case board</div><h2>It was in the cell all along</h2>
+    card('stAha', `<div class="k">The case board</div><h2>What Schrank wrote down</h2>
       <p>Schrank wrote his own reasons down and carried them in his pocket: no man should have a third term, and the ghost of McKinley told him in a dream to avenge his death.</p>
-      <p>Nobody had to send him. He sent himself. A baron could still have used a man like that, and your board can argue it if your evidence backs it. But the first answer is the man with the gun.</p>`);
+      <p>His notes name no one else. That does not prove nobody sent him: a baron could still have used a man like that. Your board can argue it either way, if your evidence backs it. Start with the man with the gun.</p>`);
   }
   function crank() {
     S.crank = true; save(); hud();

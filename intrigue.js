@@ -20,7 +20,7 @@
   // ---- invented clue: the rival reporter's notebook
   C.clues.rival_notebook = {
     kind: 'item', title: 'The rival reporter\'s notebook', kicker: 'Evidence · the man in the grey coat', icon: 'note', image: 'assets/intrigue/notebook.png',
-    body: '<p>A reporter from a rival paper has tailed the city\'s great men all night. His notebook, page for 8:10 PM, the minute of the shot:</p>'
+    body: '<p>A rival reporter tailed the city\'s great men all night. His notebook for 8:10 PM, the minute of the shot:</p>'
       + '<p><b>Morgan</b>: the Pfister, on the long-distance telephone to New York.<br><b>Taft</b>: the Pfister, at the head of the banquet table.<br><b>Armour</b>: his packing-house office, signing the night\'s pay.<br><b>Baer</b>: the Gilpatrick lobby, hat in hand, nowhere near the door.<br>' + (VERDICT_MODE === 'open' ? '<b>Schrank</b>: on the sidewalk outside the Gilpatrick.</p><p>"I couldn\'t place any of them with Schrank tonight. But I couldn\'t rule it out, either."</p>' : '<b>Schrank</b>: alone on the sidewalk. Nobody spoke to him. Nobody went near him.</p>')
       + '<p class="src">Game addition: the grey-coated reporter and his notebook are invented.</p>',
     note: VERDICT_MODE === 'open' ? 'Rival\'s notebook: at 8:10 every one of the bosses was somewhere else. He could not place any of them with Schrank, or rule it out.' : 'Rival\'s notebook: at 8:10 every one of the bosses was somewhere else, and nobody went near Schrank.', tags: ['schrank', 'morgan', 'taft', 'baer', 'armour'],
@@ -219,7 +219,7 @@
       <div class="flash" id="cflash"></div>
       <div class="st" id="c2"><div class="cap">The crowd goes quiet. He staggers, and does not fall.<br><br><i style="font-size:3vw;color:#e9b86a">"It takes more than that to kill a Bull Moose."</i></div></div>
       <div class="st" id="c3"><div class="arts"><div class="art">${artImg('assets/intrigue/speech.png', SPEECH_SVG, 'The folded speech with the bullet hole')}<p>His speech: fifty pages, folded double in his coat. The bullet went straight through.</p></div>
-        <div class="art">${artImg('assets/intrigue/spectacle_case.png', CASE_SVG, 'The steel spectacle case')}<p>His steel spectacle case, in the same pocket. Dented, not pierced.</p></div></div>
+        <div class="art">${artImg('assets/intrigue/spectacle_case.png', CASE_SVG, 'The steel spectacle case')}<p>His steel spectacle case, in the same pocket. The bullet went through it too.</p></div></div>
         <div class="cap" style="font-size:1.6vw;margin-top:2vw;color:#cbb88f">These are real. Together they slowed the bullet, and Roosevelt spoke for over an hour with it in his chest.</div></div>
       <div class="st" id="c4"><div class="cap"><span style="font-size:1.5vw;color:#cbb88f">WALT KESSLER, NIGHT EDITOR</span><br>"The morning edition goes to press at six.<br>Whatever name you give me goes on the front page."</div></div>
       <div class="st" id="c4w">${window.Stakes ? Stakes.WIRE_STAGE : ''}</div>
@@ -263,7 +263,7 @@
     const bag = window.Casebook ? Casebook.bag : [];
     const o = overlay('iqAccuse');
     o.innerHTML = ezh(`<div class="iqp"><div class="k">${forced ? 'Six o\'clock. The presses are rolling.' : 'Filing your story'}</div><h2>Walt wants a name</h2>
-      <p>"Who sent the gun? Make it good. It goes on the front page."</p>
+      <p>“Who sent the gun? Make it good. It goes on the front page.”</p>
       <p><b>Your answer:</b><br>${[['alone', 'Nobody. Schrank acted alone.'], ...SUSPECTS.map(s => [s, NAMES[s] + ' sent him.'])].map(([v, t], k) => `<label style="display:block;font-size:19px"><input type="radio" name="who" value="${v}" ${k ? '' : 'checked'}> ${t}</label>`).join('')}</p>
       <p><b>Your best evidence:</b><br><select id="iqEv" style="font:inherit;font-size:18px;max-width:100%">${bag.length ? bag.map(id => `<option value="${id}">${C.clues[id] ? C.clues[id].title : id}</option>`).join('') : '<option value="">(your bag is empty)</option>'}</select></p>
       <p><b>Signed:</b> ${window.Opening ? Opening.byline : 'the Star\'s hired detectives'}, for the <i>Morning Star</i></p>
@@ -305,7 +305,7 @@
           <rect x="150" y="4" width="100" height="16" fill="#c9a05a"/><text x="200" y="16" font-size="10" text-anchor="middle" font-family="Georgia" fill="#2a1f14">THE PFISTER HOTEL</text></svg>
         <p style="font-size:15px;line-height:1.45;margin:8px 0 0">The <i>Wire</i> hit the street first. By seven a crowd was shouting for Morgan outside the Pfister, over a story with no evidence behind it. That is yellow journalism: a screaming headline over thin facts, printed before anyone checks. It can smear a man before the truth is out of bed. ${S.filed.late ? 'Your findings ran too, an hour behind it.' : 'Your findings ran too, but without evidence it could not stop theirs.'}</p></div>`
         : `<div class="noprint" style="margin-top:12px;background:#efe4c8;border:2px dashed #2f6a2a;padding:8px 14px;font:16px Georgia;color:#2f6a2a;max-width:820px"><b>SPIKED.</b> The <i>Evening Wire</i>'s "MORGAN BEHIND SHOT" never ran: the <i>Star</i> beat it to the street with evidence, and Dunne's editor pulled it.</div>`) : ''}
-      <div class="noprint"><button onclick="print()" style="font:18px Georgia;padding:6px 14px">Print this front page</button> <button id="iqClose" style="font:18px Georgia;padding:6px 14px">Close</button></div></div>`);
+      <div class="noprint" style="position:sticky;bottom:0;padding:8px 12px;background:rgba(20,14,10,.88);border-radius:8px;box-shadow:0 -4px 14px rgba(0,0,0,.35)"><button onclick="print()" style="font:18px Georgia;padding:6px 14px">Print this front page</button> <button id="iqClose" style="font:18px Georgia;padding:6px 14px">Close</button></div></div>`);
     o.querySelector('#iqClose').onclick = () => { close('iqAccuse'); if (window.Score) Score.results(true); };
     if (window.Score) { const b = document.createElement('button'); b.textContent = ez('Your Detective Score'); b.style.cssText = 'font:18px Georgia;padding:6px 14px;margin-left:6px'; b.onclick = () => Score.results(true); o.querySelector('#iqClose').after(b); }
     o.classList.add('on'); sfx('thump');
