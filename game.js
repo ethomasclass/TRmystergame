@@ -773,7 +773,20 @@ function start([scene, beauty, mask, depthImg, dMeta, dSheet, npcImg, extra, lig
   setClock();
 
   // ---- UI
-  const seen = new Set();
+  // what has been looked at here, and which checklist lines are ticked: saved per room (bmcSeen1), so a trip
+  // into a building and back (each room is its own page load) or a reload keeps the street's clues found
+  const SEEN_KEY = 'bmcSeen1', ROOM_ID = SCENE || 'street';
+  const seenAll = (() => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '{}'); } catch (e) { return {}; } })();
+  const mine = seenAll[ROOM_ID] = Object.assign({ ids: [], li: [] }, seenAll[ROOM_ID]);
+  const saveSeen = () => { try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenAll)); } catch (e) {} };
+  const seen = new Set(mine.ids);
+  seen.add = function (id) { if (!this.has(id) && !EXITS.has(id)) { mine.ids.push(id); saveSeen(); } return Set.prototype.add.call(this, id); };
+  if (LIVE) {
+    const ul = $('obj') && $('obj').querySelector('ul');
+    for (const id of mine.li) { const li = document.getElementById(id); if (li && ul && ul.contains(li)) li.classList.add('done'); }
+    if (ul) new MutationObserver(() => { const now = [...ul.querySelectorAll('li.done[id]')].map(e => e.id).filter(id => !/^go-/.test(id));
+      if (now.some(id => !mine.li.includes(id))) { mine.li = [...new Set([...mine.li, ...now])]; saveSeen(); } }).observe(ul, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
   let cardOpen = false, bubbleUntil = 0;
   function openBoard(h) {   // a pinned-up board: pick a clipping, read it, come back to the board
     const C2 = window.CASE.clues, read = id => (window.Score && Score.examined || []).includes(id) || seen.has(id);

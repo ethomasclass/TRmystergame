@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const ez = s => window.Easy ? Easy.t(s) : s, ezh = s => window.Easy ? Easy.h(s) : s;   // easy reading (simple.js): t = plain text, h = HTML
   const OPT_KEY = 'bmcOpts1', BADGE_KEY = 'bmcBadge1';
-  const CASE_KEYS = ['bmcCase1', 'bmcIntrigue1', 'bmcBoss1', 'bmcScore1', 'bmcIv1', 'bmcStakes1', 'bmcMet1', 'bmcFound1', BADGE_KEY];
+  const CASE_KEYS = ['bmcCase1', 'bmcIntrigue1', 'bmcBoss1', 'bmcScore1', 'bmcIv1', 'bmcStakes1', 'bmcMet1', 'bmcFound1', 'bmcSeen1', BADGE_KEY];
   const O = Object.assign({ music: true, text: 'normal', pace: 45, hints: true, skipOpening: false, pw: 'bullmoose1912' }, JSON.parse(localStorage.getItem(OPT_KEY) || '{}'));
   const saveO = () => localStorage.setItem(OPT_KEY, JSON.stringify(O));
   let badge = JSON.parse(localStorage.getItem(BADGE_KEY) || 'null');

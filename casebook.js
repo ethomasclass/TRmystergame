@@ -61,12 +61,14 @@
   }
   function renderBag() {
     const g = $('bagGrid'); g.innerHTML = '';
-    for (let i = 0; i < 8; i++) {
+    // no cap: one slot per item, padded with empty slots to fill the row (at least two rows); the grid scrolls if it ever runs long
+    const n = Math.max(10, Math.ceil(S.bag.length / 5) * 5);
+    for (let i = 0; i < n; i++) {
       const id = S.bag[i], b = document.createElement('button'); b.className = 'slot';
-      if (id) {
-        b.innerHTML = ((C.clues[id].image || C.clues[id].thumb) ? `<img src="${C.clues[id].image || C.clues[id].thumb}" alt="" style="width:100%;height:72px;object-fit:contain;display:block">` : pic(C.clues[id].icon)) + `<span>${ez(C.clues[id].title).replace(/^An? /, '')}</span>`;
+      if (id && C.clues[id]) {
+        b.innerHTML = ((C.clues[id].image || C.clues[id].thumb) ? `<img src="${C.clues[id].image || C.clues[id].thumb}" alt="">` : pic(C.clues[id].icon)) + `<span>${ez(C.clues[id].title).replace(/^An? /, '')}</span>`;
         b.setAttribute('aria-label', ez(C.clues[id].title)); if (id === bagSel) b.classList.add('sel');
-        b.onclick = () => { bagSel = id; renderBag(); showBagItem(id); };
+        b.onclick = () => { const st = g.scrollTop; bagSel = id; renderBag(); g.scrollTop = st; showBagItem(id); g.querySelector('.slot.sel').focus(); };
       } else { b.disabled = true; b.setAttribute('aria-label', ez('Empty slot')); }
       g.appendChild(b);
     }
@@ -158,7 +160,7 @@
     $('exClose').onclick = closeExamine;
     $('exPocket').onclick = () => { pocket(current); examine(current); };
     $('exJot').onclick = () => { jotClue(current); examine(current); };
-    $('padReset').onclick = () => { if (confirm(ez('Start the case over? This clears your bag and notepad on this computer.'))) { localStorage.removeItem(KEY); localStorage.removeItem('bmcIntrigue1'); localStorage.removeItem('bmcBoss1'); localStorage.removeItem('bmcScore1'); localStorage.removeItem('bmcIv1'); localStorage.removeItem('bmcStakes1'); localStorage.removeItem('bmcMet1'); location.reload(); } };
+    $('padReset').onclick = () => { if (confirm(ez('Start the case over? This clears your bag and notepad on this computer.'))) { localStorage.removeItem(KEY); localStorage.removeItem('bmcIntrigue1'); localStorage.removeItem('bmcBoss1'); localStorage.removeItem('bmcScore1'); localStorage.removeItem('bmcIv1'); localStorage.removeItem('bmcStakes1'); localStorage.removeItem('bmcMet1'); localStorage.removeItem('bmcFound1'); localStorage.removeItem('bmcSeen1'); location.reload(); } };
     if (window.Easy && $('padRead')) { $('padRead').innerHTML = '<span class="ezLab">Reading level</span>' + Easy.seg(); Easy.wire($('padRead')); }
     for (const id of ['examine', 'bag', 'pad']) $(id).addEventListener('pointerdown', e => e.stopPropagation());
     addEventListener('keydown', e => {

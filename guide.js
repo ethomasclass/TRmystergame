@@ -45,12 +45,45 @@ body.opHide #gdCount,body.opHide #gdGoal,body:has(#dlg.on) #gdGoal{display:none}
 #gdSwap{position:fixed;left:50%;top:22%;transform:translate(-50%,-20px);opacity:0;transition:.45s;z-index:60;pointer-events:none;text-align:center;
   background:#2a1f14;color:#efe4c8;border:3px solid #d9a441;border-radius:8px;padding:14px 26px;box-shadow:0 8px 30px rgba(0,0,0,.6);font-family:Georgia,serif}
 #gdSwap.on{opacity:1;transform:translate(-50%,0)}#gdSwap b{display:block;font-family:'IM Fell English SC',Georgia,serif;font-size:30px;color:#f2c46a}#gdSwap span{font-size:18px}
+#objMin{position:absolute;right:calc(var(--u)*8);top:calc(var(--u)*8);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:calc(var(--u)*8);
+  min-width:calc(var(--u)*44);min-height:calc(var(--u)*44);padding:0 calc(var(--u)*10);font:400 calc(var(--u)*22)/1 'IM Fell English SC',Georgia,serif;color:#efe4c8;
+  background:rgba(42,31,20,.9);border:calc(var(--u)*1.5) solid rgba(232,162,74,.6);border-radius:calc(var(--u)*6)}
+#objMin:hover{background:#3d2c1a}#objMin:focus-visible{outline:3px solid var(--amber,#e8a24a);outline-offset:2px}
+#objMin .chev{display:inline-block;transition:transform .2s}#objMin .cnt{display:none;color:#ffcf73}
+#obj h1{padding-right:calc(var(--u)*56)}
+#obj.min{width:auto;padding:calc(var(--u)*8) calc(var(--u)*10) calc(var(--u)*8) calc(var(--u)*18)}
+#obj.min>*:not(h1):not(#objMin){display:none}
+#obj.min h1{font-size:calc(var(--u)*24);line-height:calc(var(--u)*44);padding-right:calc(var(--u)*120)}
+#obj.min #objMin{top:calc(var(--u)*8)}
+#obj.min #objMin .chev{transform:rotate(180deg)}#obj.min #objMin .cnt{display:inline}
 .gdMore{margin-top:6px;font:inherit;font-size:.95em;background:#2a1f14;color:#efe4c8;border:0;border-radius:4px;padding:4px 14px;cursor:pointer}`;
   document.head.appendChild(css);
 
-  let cEl, gEl, lastDone = null;
+  let cEl, gEl, lastDone = null, mEl;
+  // the checklist panel (top left) folds up to a slim title bar with the clue count; the choice is remembered (bmcObjMin1). Click the chevron, or press L.
+  const MIN_KEY = 'bmcObjMin1';
+  function objMin(on, keep) {
+    const o = document.getElementById('obj'); if (!o || !mEl) return;
+    o.classList.toggle('min', on); mEl.setAttribute('aria-expanded', String(!on));
+    const lab = ez(on ? 'Show the checklist (L)' : 'Hide the checklist (L)'); mEl.setAttribute('aria-label', lab); mEl.title = lab;
+    if (keep) localStorage.setItem(MIN_KEY, on ? '1' : '0');
+  }
+  function minUi() {
+    const o = document.getElementById('obj'); if (!o || document.getElementById('objMin')) return;
+    mEl = document.createElement('button'); mEl.id = 'objMin'; mEl.type = 'button';
+    mEl.innerHTML = '<span class="cnt"></span><span class="chev" aria-hidden="true">&#9650;</span>';
+    mEl.addEventListener('pointerdown', e => e.stopPropagation());
+    mEl.onclick = e => { e.stopPropagation(); objMin(!o.classList.contains('min'), true); };
+    o.appendChild(mEl); objMin(localStorage.getItem(MIN_KEY) === '1');
+    addEventListener('keydown', e => {
+      if ((e.key !== 'l' && e.key !== 'L') || e.ctrlKey || e.metaKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (busy() || (window.Casebook && Casebook.anyOpen())) return;
+      objMin(!o.classList.contains('min'), true);
+    });
+  }
   function ui() {
     const stage = document.getElementById('stage') || document.body;
+    minUi();
     cEl = document.createElement('div'); cEl.id = 'gdCount'; cEl.className = 'hud'; stage.appendChild(cEl);
     gEl = document.createElement('div'); gEl.id = 'gdGoal'; gEl.className = 'hud'; stage.appendChild(gEl);
   }
@@ -107,6 +140,7 @@ body.opHide #gdCount,body.opHide #gdGoal,body:has(#dlg.on) #gdGoal{display:none}
     const ids = live(ROOM), n = ids.filter(isDone).length, done = ids.length > 0 && n === ids.length;
     cEl.innerHTML = ezh(`Clues here: <b>${n}</b> of ${ids.length}<span class="st">ROOM DONE</span>`);
     cEl.classList.toggle('done', done);
+    if (mEl) { const c = mEl.firstChild, t = ids.length ? `${n}/${ids.length}` : ''; if (c.textContent !== t) c.textContent = t; }
     if (lastDone === false && done) { cEl.classList.add('stamp'); setTimeout(() => cEl.classList.remove('stamp'), 700); }
     lastDone = done;
     nudgeTick(n);
